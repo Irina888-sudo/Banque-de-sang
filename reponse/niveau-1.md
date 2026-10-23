@@ -12,7 +12,7 @@ CREATE TABLE plat_du_jour (
     id_plat       INTEGER NOT NULL
 );
 
-
+    
 1/
 2/
 
@@ -30,6 +30,32 @@ protected array $casts = [
     ];
 
 ### 1.4 Filtrer les plats disponibles
+ public function index()
+    {
+        $idCategorie = $this->request->getGet('categorie');
+        $Disponible = $this->request->get('disponible');
+
+        return $this->respond($this->plats->listerAvecCategorie(
+            $idCategorie !== null ? (int) $idCategorie : null, $Disponible
+        ));
+    }
+
+
+### 1.5 Le plat du jour
+Creation PlatDuJourModel.php 
+public function trouverPlatDuJour(): ?array
+{
+    // 1. On joint pour avoir le nom du produit
+    $this->select('plat_du_jour.*, plat.nom')
+        ->join('plat', 'plat.id = plat_du_jour.id_plat')
+        ->where('date_jour', date('Y-m-d'))
+        ->orderBy('date_jour', 'DESC');
+    
+    // 3. On renvoie la première ligne (ou null)
+    return $this->first(); 
+}
+
+
 
 
 

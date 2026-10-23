@@ -5,7 +5,7 @@
 2/`commande_ligne` contient-elle une colonne `prix_unitaire` car si le il y a une modification de prix ca ne risque pas de perturbeer la table
 Si les deux valeurs sont differente on p[rend ce qui est dans commandes ligne
 
-3/ 
+3/     
 4/le prix on doit le mettre strictement positif
 le plat on met un description 
 mettre que tous les imformations du plat est obligatoire
