@@ -30,30 +30,21 @@ protected array $casts = [
     ];
 
 ### 1.4 Filtrer les plats disponibles
- public function index()
-    {
-        $idCategorie = $this->request->getGet('categorie');
-        $Disponible = $this->request->get('disponible');
+ /home/mihaja/S5/Rojo/gargote/backend/app/Controllers/Api/Plats.php
+ /home/mihaja/S5/Rojo/gargote/backend/app/Models/PlatModel.php
 
-        return $this->respond($this->plats->listerAvecCategorie(
-            $idCategorie !== null ? (int) $idCategorie : null, $Disponible
-        ));
-    }
+ ┌──(mihaja㉿localhost)-[~/S5/Rojo/gargote]
+└─$ curl -s "http://localhost:8080/api/plats?categorie=1&disponible=1" | jq length
+7
 
 
 ### 1.5 Le plat du jour
-Creation PlatDuJourModel.php 
-public function trouverPlatDuJour(): ?array
-{
-    // 1. On joint pour avoir le nom du produit
-    $this->select('plat_du_jour.*, plat.nom')
-        ->join('plat', 'plat.id = plat_du_jour.id_plat')
-        ->where('date_jour', date('Y-m-d'))
-        ->orderBy('date_jour', 'DESC');
-    
-    // 3. On renvoie la première ligne (ou null)
-    return $this->first(); 
-}
+1. Model (PlatDuJourModel.php) 
+   - Méthode trouverAujourdhui()
+   - Méthode historique()
+   
+   
+
 
 
 
