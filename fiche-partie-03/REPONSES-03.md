@@ -5,4 +5,4 @@ const lignes = ref([]);"
 
 **Q3.3** 
 Oui, ça marche.  car je peut convertir String en int "6000.00" en nombre 6000.
-
+ 
