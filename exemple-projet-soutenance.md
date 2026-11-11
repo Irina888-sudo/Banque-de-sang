@@ -7,7 +7,7 @@ Un lycee qui utilise encore des methodes traditionnelle pour gerer les notes des
 
 ### 1.2 Cadre spécifique
 Un lycee qui utilise encore des methodes traditionnelle pour gerer les notes des eleves et aussi tous les donnees concernant la salaire des enseignants 
-
+     
 ### 1.3 Situation actuelle
 Les notes des eleves sont calculer a mains ou calculatrice ou avec un excel, et les donnnes ne sont pas vraiment en securite 
 
