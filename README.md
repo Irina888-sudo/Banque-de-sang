@@ -1,264 +1,93 @@
-# Flight PHP Skeleton
+# work
 
-Official starter for [Flight PHP](https://docs.flightphp.com) — a fast, simple, extensible micro-framework.
 
-This repository is what you get from:
 
-```bash
-composer create-project flightphp/skeleton cool-project-name
-```
+## Getting started
 
-It is built so **you can write every line yourself**, following one clear application pattern, and so **AI coding tools succeed** when you choose to use them. Same codebase either way.
+To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
----
+Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Who this is for
+## Add your files
 
-| You… | Start here |
-|------|------------|
-| Want to code the app yourself | [Quick start](#quick-start) → [How you work day to day](#how-you-work-day-to-day) → [Flight docs ↔ this skeleton](#flight-docs--this-skeleton) |
-| Use any AI coding agent | Same as above, then [AI-assisted development](#ai-assisted-development), root **`AGENTS.md`**, and **`SECURITY.md`** |
-| Are comparing to older Flight demos | [Flight docs ↔ this skeleton](#flight-docs--this-skeleton) |
-
-Flight’s **framework APIs** live in the docs and in `vendor/flightphp/core`. This skeleton’s job is a **default application layout** (folders, DI, config, views, models) so you are not inventing structure on day one.
-
----
-
-## Requirements
-
-- PHP 8.1+ recommended (app code stays careful about syntax; some deps such as Runway 1.x need 8.2+)
-- Composer
-- `ext-json`, `ext-pdo` (`pdo_sqlite` for the default database)
-
----
-
-## Create a project
-
-```bash
-composer create-project flightphp/skeleton cool-project-name
-cd cool-project-name
-```
-
-That step copies `config_sample.php` → `config.php`, `.env.example` → `.env` (when present), creates cache/log dirs, and writes `.runway-config.json` if needed.
-
----
-
-## Quick start
-
-```bash
-# Optional: edit .env or app/config/config.php
-composer start
-# → http://localhost:8000
-
-# Sample data (posts table + ActiveRecord example)
-php runway migrate
-# → http://localhost:8000/posts
-# → http://localhost:8000/api/posts
-```
-
-### Docker
-
-```bash
-docker compose up -d
-# → http://localhost:8080
-```
-
-### Vagrant
-
-```bash
-vagrant up
-# → http://localhost:8000
-```
-
----
-
-## Project structure
+* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
+* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
 
 ```
-project-root/
-├── README.md             # You are here (humans first)
-├── AGENTS.md             # Root AI instructions (source of truth)
-├── SECURITY.md           # Security policy (secrets, headers, reporting)
-├── .env.example          # Documented env overlays (secrets / deploy)
-├── public/index.php      # Web entry only
-├── app/
-│   ├── config/           # bootstrap, routes, services + AGENTS.md
-│   ├── Utils/            # Config, Env, DatabaseFactory + AGENTS.md
-│   ├── Controller/       # App\Controller\* + AGENTS.md
-│   ├── Middleware/       # App\Middleware\* + AGENTS.md
-│   ├── Model/            # App\Model\* + AGENTS.md
-│   ├── commands/         # Runway CLI + AGENTS.md
-│   ├── views/            # Twig + AGENTS.md
-│   ├── cache/
-│   └── log/
-├── migrations/           # SQL + AGENTS.md
-└── tests/                # PHPUnit + AGENTS.md
+cd existing_repo
+git remote add origin https://192.168.20.5/cgd-p05/inf323/work.git
+git branch -M main
+git push -uf origin main
 ```
 
-Namespaces are **`App\…`** (PascalCase folders: `Controller`, not `controllers`). Framework code stays **`flight\…`**.
+## Integrate with your tools
 
----
+* [Set up project integrations](https://192.168.20.5/cgd-p05/inf323/work/-/settings/integrations)
 
-## How you work day to day
+## Collaborate with your team
 
-You do not need an AI tool. The loop is:
+* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
+* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
+* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
+* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
+* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
 
-1. **Route** — add a line in `app/config/routes.php`
-2. **Controller** — class under `app/Controller/` with constructor injection
-3. **View or JSON** — Twig under `app/views/`, or `$this->app->json(...)`
-4. **Database (optional)** — migration in `migrations/`, model under `app/Model/`, inject `SimplePdo`
+## Test and Deploy
 
-### Minimal controller
+Use the built-in continuous integration in GitLab.
 
-```php
-namespace App\Controller;
+* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
+* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
+* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
+* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
+* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
 
-use flight\Engine;
+***
 
-class HelloController
-{
-    private $app;
+# Editing this README
 
-    public function __construct(Engine $app)
-    {
-        $this->app = $app;
-    }
+When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
 
-    public function index(): void
-    {
-        $this->app->render('welcome', [
-            'message' => 'Hello from a controller',
-        ]);
-    }
-}
-```
+## Suggestions for a good README
 
-```php
-// app/config/routes.php
-$router->get('/hello', [HelloController::class, 'index']);
-```
+Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-Dice builds the controller and injects the **same** `Engine` instance used at boot (see `app/config/services.php`). That matches Flight’s dependency-injection and unit-testing guidance: prefer `$app` / injected services over the static `Flight::` facade in application classes.
+## Name
+Choose a self-explaining name for your project.
 
-### Configuration
+## Description
+Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-Three layers:
+## Badges
+On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
-1. **`.env`** — secrets and deploy overrides (`DB_PASSWORD`, `APP_ENV`, Docker)
-2. **`app/config/config.php`** — structured **literal** defaults (safe for `runway config:set`)
-3. **Bootstrap merge** — mapped env keys win when set (`App\Utils\Config::mergeEnv`)
+## Visuals
+Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
-| Task | Where |
-|------|--------|
-| Local defaults / non-secret flags | `config.php` or `php runway config:set …` |
-| Secrets / production | `.env` (gitignored) |
-| Read file config | `php runway config:get` |
+## Installation
+Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-Do **not** put `$_ENV[...]` expressions inside `config.php`. Runway rewrites that file as static PHP and would bake resolved values (including secrets) into the file.
+## Usage
+Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-Full env→config map: **`AGENTS.md`**.
+## Support
+Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
-### Useful commands
+## Roadmap
+If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-| Command | Purpose |
-|---------|---------|
-| `composer start` | PHP built-in server on port 8000 |
-| `composer test` | PHPUnit |
-| `composer analyse` | PHPStan level 8 |
-| `composer check` | PHPUnit + PHPStan |
-| `php runway migrate` | Apply migrations for active driver (`.sql` / `.mysql.sql`) |
-| `php runway --help` | List CLI commands |
-| `php runway config:get` / `config:set` | File config helpers |
+## Contributing
+State if you are open to contributions and what your requirements are for accepting them.
 
-Only rely on commands that actually appear in `php runway --help` for your install.
+For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
----
+You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Stack (this skeleton’s defaults)
-
-| Concern | Choice | Why this default |
-|---------|--------|------------------|
-| Framework | [flightphp/core](https://docs.flightphp.com) (`Engine`, `SimplePdo`) | Long-term Flight APIs |
-| DI | [Dice](https://docs.flightphp.com/en/v3/learn/dependency-injection-container) + Engine substitutions | Testable controllers; official DI pattern |
-| Views | [Twig](https://twig.symfony.com/) | Wide ecosystem; `$app->render()` is mapped to Twig |
-| Models | [ActiveRecord](https://docs.flightphp.com/awesome-plugins/active-record) | One model story |
-| DB connection | [`SimplePdo`](https://docs.flightphp.com/en/v3/learn/simple-pdo) | Preferred over deprecated PdoWrapper |
-| Sessions | [flightphp/session](https://docs.flightphp.com/awesome-plugins/session) | Injectable; avoid raw `$_SESSION` |
-| CLI | [Runway](https://docs.flightphp.com/awesome-plugins/runway) | Migrations + scaffolding host |
-| Debugger | Tracy (+ tracy-extensions in dev) | Error UX in development |
-
-These are **deliberate product defaults for the official starter**, not the only way to use Flight. A micro app can still be a single file and `Flight::route()` — that path is documented in core docs / zip installs, not duplicated here.
-
----
-
-## Flight docs ↔ this skeleton
-
-Docs teach the **framework**. The skeleton fixes an **application shape** so copy-paste from tutorials does not fight the tree. When they differ, **prefer this repository’s layout for code you add under `app/`**, and use docs for method names, options, and plugins.
-
-| Topic | Docs often show | This skeleton expects |
-|-------|-----------------|------------------------|
-| Entry / demo style | `Flight::route(...)`, sometimes one-file | `public/index.php` → bootstrap → `routes.php` + controllers |
-| App handle | `Flight::…` static facade | Inject `flight\Engine $app` in controllers/middleware; bootstrap may still call `Flight::app()` |
-| Controllers | Various namespaces / ad hoc classes | `App\Controller\…` → `app/Controller/` |
-| Routing file | Inline in index or mixed | All HTTP routes in `app/config/routes.php` |
-| Views | Built-in PHP views, Latte examples, etc. | **Twig only** under `app/views/`; `$app->render('name', $data)` |
-| Database helper | Older **PdoWrapper** examples still around | **`SimplePdo`** (PdoWrapper is deprecated as of core 3.18) |
-| Models | Raw SQL, or ActiveRecord in plugin docs | ActiveRecord under `App\Model\`; connection is SimplePdo |
-| Config | Arrays, env snippets, register() | Literal `config.php` + `.env` overlay; inject `App\Utils\Config` |
-| DI | Optional / several containers | Dice wired in `services.php` with **Engine substitutions** |
-| Testing | Construct controller with `new Engine()` + mocks | Same idea; see `tests/Unit/` and the [unit testing guide](https://docs.flightphp.com/en/v3/guides/unit-testing) |
-
-**Reading docs without fighting the skeleton**
-
-1. Learn the API from docs (`request()`, `json()`, `route` patterns, middleware `before`, ActiveRecord methods, SimplePdo helpers).
-2. Place new code in this tree (`Controller`, `Middleware`, `Model`, `views`, `routes.php`, `services.php`).
-3. Prefer constructor injection over new static `Flight::` calls inside app classes.
-4. If a doc example uses `Flight::db()` or `Flight::render()`, the equivalent here is usually injected `SimplePdo` / `$this->app->render()` (render is already mapped to Twig).
-
-**Where docs and skeleton already agree**
-
-Flight’s own [unit testing guide](https://docs.flightphp.com/en/v3/guides/unit-testing) steers away from `Flight::` globals toward `Engine` injection and DI — the same stance this skeleton takes for `app/` code. Short facade examples in learn pages remain valid for quick experiments; they are not the house style for this starter.
-
-**Docs site updates**
-
-Install / structure pages on docs.flightphp.com should stay in sync with this README (especially `App\` namespaces and Twig/SimplePdo defaults) whenever the skeleton ships a breaking layout change. Until then, **this README is the source of truth for create-project layout**.
-
----
-
-## AI-assisted development (optional)
-
-Nothing in the runtime requires an AI tool. There is **no create-project question** about which assistant you use.
-
-This repo standardizes on the open **`AGENTS.md`** convention only (no separate Copilot / Cursor / Gemini / Windsurf rule files):
-
-| File | Role |
-|------|------|
-| **[AGENTS.md](AGENTS.md)** | Root rules + **routing table** to scoped files |
-| **`app/**/AGENTS.md`**, **`migrations/AGENTS.md`**, **`tests/AGENTS.md`** | Light, area-specific tips (controllers, Twig, Runway, …) loaded when working in that tree |
-| **[SECURITY.md](SECURITY.md)** | Secrets, headers, XSS/SQL, reporting — keep security deliberate and separate |
-
-If you use an AI assistant:
-
-1. Point it at root **`AGENTS.md`** (and let it follow links to scoped files when editing those folders).
-2. Prefer [docs.flightphp.com](https://docs.flightphp.com) and MCP `https://mcp.flightphp.com/mcp`.
-3. Verify APIs under `vendor/flightphp/core` — do not invent Flight methods.
-4. **Project AGENTS / SECURITY win** over generic training data.
-5. After application-code changes: add/update unit tests and run **`composer check`** (PHPUnit + PHPStan level 8).
-
-Hand-written and AI-generated code should look the same: one controller style, one config path, one view layer.
-
----
-
-## First customization checklist
-
-1. Add a route in `app/config/routes.php`
-2. Add `app/Controller/YourController.php` (constructor injection)
-3. Add a Twig template under `app/views/` **or** return JSON from the controller
-4. For DB: SQL file in `migrations/` (`.sql` for SQLite, `.mysql.sql` for MySQL), `php runway migrate`, model in `app/Model/`, inject `SimplePdo`
-5. After code changes: add/update tests, then run `composer check` (PHPUnit + PHPStan level 8)
-
----
+## Authors and acknowledgment
+Show your appreciation to those who have contributed to the project.
 
 ## License
+For open source projects, say how it is licensed.
 
-MIT — see [LICENSE](LICENSE).
+## Project status
+If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
