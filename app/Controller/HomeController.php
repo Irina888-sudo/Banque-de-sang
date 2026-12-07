@@ -7,22 +7,11 @@ namespace App\Controller;
 use App\Utils\Config;
 use flight\Engine;
 
-/**
- * Welcome page controller — canonical controller example for the skeleton.
- *
- * No Flight:: facade. No $_ENV. Inject what you need.
- */
 class HomeController
 {
-    /** @var Engine<object> */
     private $app;
-
-    /** @var Config */
     private $config;
 
-    /**
-     * @param Engine<object> $app
-     */
     public function __construct(Engine $app, Config $config)
     {
         $this->app = $app;
@@ -31,10 +20,15 @@ class HomeController
 
     public function index(): void
     {
-        $this->app->render('welcome', [
-            'message' => 'You are gonna do great things!',
-            'env' => $this->config->env(),
-            'debug' => $this->config->isDebug(),
-        ]);
+        try {
+            $pdo = new \PDO(
+                'sqlite:' . dirname(__DIR__, 2) . '/database/banque_sang.db'
+            );
+
+            echo "Connexion SQLite réussie !";
+
+        } catch (\PDOException $e) {
+            die("Erreur : " . $e->getMessage());
+        }
     }
 }
