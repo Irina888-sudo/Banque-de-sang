@@ -1,0 +1,51 @@
+{# modification si "donneur" existe, sinon création #}
+{% set edition = donneur is defined and donneur %}
+
+<h1>{{ edition ? 'Modifier le donneur' : 'Nouveau donneur' }}</h1>
+
+<form method="post"
+      action="{{ edition ? '/donneurs/' ~ donneur.id ~ '/modifier' : '/donneurs/creer' }}">
+
+    <label>Nom
+        <input type="text" name="nom" required
+               value="{{ edition ? donneur.nom : '' }}">
+    </label>
+
+    <label>Prénom
+        <input type="text" name="prenom" required
+               value="{{ edition ? donneur.prenom : '' }}">
+    </label>
+
+    <label>Date de naissance
+        <input type="date" name="date_naissance" required
+               value="{{ edition ? donneur.date_naissance : '' }}">
+    </label>
+
+    <label>Groupe sanguin
+        <select name="groupe_sanguin_id" required>
+            {% for g in groupes %}
+            <option value="{{ g.id }}"
+                {% if edition and g.id == donneur.groupe_sanguin_id %}selected{% endif %}>
+                {{ g.libelle }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+
+   
+    {% if not edition %}
+    <h2>Premier don </h2>
+    <label>Date du don <input type="date" name="date_don"></label>
+    <label>Quantité (ml) <input type="number" name="quantite_ml" placeholder="450"></label>
+    <label>Statut
+        <select name="statut">
+            <option value="en_attente">en_attente</option>
+            <option value="valide">valide</option>
+            <option value="rejete">rejete</option>
+        </select>
+    </label>
+    {% endif %}
+
+    <button type="submit">Enregistrer</button>
+    <a href="/listeDonneurs">Annuler</a>
+</form>

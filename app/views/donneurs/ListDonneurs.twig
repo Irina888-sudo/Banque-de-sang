@@ -1,19 +1,23 @@
 <h1>Liste des donneurs</h1>
 
+<p><a href="/donneurs/creer">+ Nouveau donneur</a></p>
+
 <table border="1">
     <tr>
         <th>Nom</th>
         <th>Prénom</th>
-        <th>date de naissance</th>
-        <th>Groupe sanguin</th>
+        <th>Groupe</th>
+        <th>Actions</th>
     </tr>
     {% for d in donneurs %}
     <tr>
         <td>{{ d.nom }}</td>
         <td>{{ d.prenom }}</td>
-        <td>{{ d.date_naissance }}</td>
         <td>{{ d.libelle }}</td>
-        <td><a href="/donneurs/{{ d.id }}">Voir détails</a></td>
+        <td>
+            <a href="/donneurs/{{ d.id }}">Voir détails</a>
+            <a href="/donneurs/{{ d.id }}/modifier">Modifier</a>
+        </td>
     </tr>
     {% endfor %}
 </table>

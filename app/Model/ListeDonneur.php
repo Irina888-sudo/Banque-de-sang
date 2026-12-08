@@ -53,4 +53,42 @@ public function getDons(int $donneurId): array
     $stmt->execute(['id' => $donneurId]);
     return $stmt->fetchAll(\PDO::FETCH_ASSOC); // toutes les lignes
 }
+
+
+// les groupes pour le <select> du formulaire
+public function getGroupes(): array
+{
+    $stmt = $this->db->query("SELECT id, libelle FROM groupes_sanguins");
+    return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+}
+
+
+public function creer(array $donneur, ?array $don = null): int
+{
+    $this->db->beginTransaction();
+    try {
+        $stmt = $this->db->prepare(
+            "INSERT INTO donneurs (nom, prenom, date_naissance, groupe_sanguin_id)
+             VALUES (:nom, :prenom, :date_naissance, :groupe_sanguin_id)"
+        );
+        $stmt->execute($donneur);
+
+        $donneurId = (int) $this->db->lastInsertId();
+
+        if ($don !== null) {
+            $stmtDon = $this->db->prepare(
+                "INSERT INTO dons (donneur_id, date_don, quantite_ml, statut)
+                 VALUES (:donneur_id, :date_don, :quantite_ml, :statut)"
+            );
+            $don['donneur_id'] = $donneurId;   // on lie le don au donneur
+            $stmtDon->execute($don);
+        }
+
+        $this->db->commit();
+        return $donneurId;
+    } catch (\Throwable $e) {
+        $this->db->rollBack();
+        throw $e;   // le controller décidera quoi répondre
+    }
+}
 }
