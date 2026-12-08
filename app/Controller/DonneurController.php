@@ -61,7 +61,7 @@ public function ListeDonneur(): void
     $donneur = $model->getById((int) $id);
 
     if (!$donneur) {
-        $this->app->halt(404, 'Donneur not found');
+        $this->app->render('404');
         return;
     }
 
@@ -73,10 +73,11 @@ public function ListeDonneur(): void
     ]);
     }
 
-    public function create(): void
+   public function create(): void
 {
     $data = $this->app->request()->data;
 
+    // (1) lire + nettoyer
     $donneur = [
         'nom' => trim((string) $data->nom),
         'prenom' => trim((string) $data->prenom),
@@ -84,10 +85,19 @@ public function ListeDonneur(): void
         'groupe_sanguin_id' => (int) $data->groupe_sanguin_id,
     ];
 
-    // validation : métier du controller
-    if ($donneur['nom'] === '' || $donneur['prenom'] === ''
-        || $donneur['date_naissance'] === '' || $donneur['groupe_sanguin_id'] === 0) {
-        $this->app->halt(400, 'Missing required fields');
+    $model = new ListeDonneur($this->db);
+    $groupes = $model->getGroupes();
+
+    // (2) valider
+    $erreurs = $this->valider($donneur, $groupes);
+
+    // (3) erreurs : on renvoie le formulaire. PAS de 'donneur' : sinon "edition" se déclenche.
+    if ($erreurs !== []) {
+        $this->app->render('donneurs/Formulaire', [
+            'erreurs' => $erreurs,
+            'ancien'  => $donneur,
+            'groupes' => $groupes,
+        ]);
         return;
     }
 
@@ -101,9 +111,9 @@ public function ListeDonneur(): void
         ];
     }
 
+    // (4) tout va bien : le model fait le SQL
     try {
-        $model = new ListeDonneur($this->db);
-        $id = $model->creer($donneur, $don);   // ← plus aucun SQL ici
+        $id = $model->creer($donneur, $don);
     } catch (\Throwable $e) {
         $this->app->halt(500, 'Erreur : ' . $e->getMessage());
         return;
@@ -126,7 +136,7 @@ public function ListeDonneur(): void
     $donneur = $model->getById((int) $id);
 
     if (!$donneur) {
-        $this->app->halt(404, 'Donneur not found');
+        $this->app->render('404');
         return;
     }
 
@@ -137,10 +147,16 @@ public function ListeDonneur(): void
     }
 
     public function update($id): void
-    {
-    $data = $this->app->request()->data;
+{
+    $model = new ListeDonneur($this->db);
+    $existant = $model->getById((int) $id);
 
-    // les clés = EXACTEMENT les :noms du SQL du model (pas une de plus)
+    if (!$existant) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+
+    $data = $this->app->request()->data;
     $donneur = [
         'nom' => trim((string) $data->nom),
         'prenom' => trim((string) $data->prenom),
@@ -148,23 +164,22 @@ public function ListeDonneur(): void
         'groupe_sanguin_id' => (int) $data->groupe_sanguin_id,
     ];
 
-    if ($donneur['nom'] === '' || $donneur['prenom'] === ''
-        || $donneur['date_naissance'] === '' || $donneur['groupe_sanguin_id'] === 0) {
-        $this->app->halt(400, 'Missing required fields');
+    $groupes = $model->getGroupes();
+    $erreurs = $this->valider($donneur, $groupes);       // même méthode
+
+    if ($erreurs !== []) {
+        $this->app->render('donneurs/Formulaire', [
+            'donneur' => $existant,    // ici OUI : le formulaire a besoin de l'id
+            'ancien'  => $donneur,     // ce qui vient d'être tapé
+            'erreurs' => $erreurs,
+            'groupes' => $groupes,
+        ]);
         return;
     }
 
-    $model = new ListeDonneur($this->db);
-
-    // le donneur existe-t-il ? sinon 404
-    if (!$model->getById((int) $id)) {
-        $this->app->halt(404, 'Donneur not found');
-        return;
-    }
-    $model->update((int) $id, $donneur);          // ← aucun SQL ici
-    $this->app->redirect('/donneurs/' . (int) $id);   // preuve : la fiche changée
-    }
-
+    $model->update((int) $id, $donneur);
+    $this->app->redirect('/donneurs/' . (int) $id);
+}
 
 
     public function predelete($id): void                 
@@ -174,7 +189,7 @@ public function ListeDonneur(): void
 
     // le donneur existe-t-il ? sinon 404
     if (!$donneur) {
-        $this->app->halt(404, 'Donneur not found');
+        $this->app->render('404');
         return;
     }
    
@@ -189,10 +204,50 @@ public function ListeDonneur(): void
     $model = new ListeDonneur($this->db);
     // le donneur existe-t-il ? sinon 404   
     if (!$model->getById((int) $id)) {
-        $this->app->halt(404, 'Donneur not found');
+        $this->app->render('404');
         return;
     }
     $model->supprimer((int) $id);
     $this->app->redirect('/listeDonneurs');
+}
+
+
+private function valider(array $d, array $groupes): array
+{
+    $erreurs = [];
+
+    if ($d['nom'] === '') {
+        $erreurs['nom'] = 'Le nom est obligatoire.';
+    } elseif (mb_strlen($d['nom']) > 100) {
+        $erreurs['nom'] = 'Le nom est trop long (100 lettres maximum).';
+    }
+
+    if ($d['prenom'] === '') {
+        $erreurs['prenom'] = 'Le prénom est obligatoire.';
+    } elseif (mb_strlen($d['prenom']) > 100) {
+        $erreurs['prenom'] = 'Le prénom est trop long (100 lettres maximum).';
+    }
+
+    // date : format, existence, pas dans le futur
+    if ($d['date_naissance'] === '') {
+        $erreurs['date_naissance'] = 'La date de naissance est obligatoire.';
+    } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d['date_naissance'])) {
+        $erreurs['date_naissance'] = 'Format attendu : AAAA-MM-JJ.';
+    } else {
+        [$annee, $mois, $jour] = explode('-', $d['date_naissance']);
+        if (!checkdate((int) $mois, (int) $jour, (int) $annee)) {   // MOIS, JOUR, ANNÉE
+            $erreurs['date_naissance'] = 'Cette date n\'existe pas.';
+        } elseif ($d['date_naissance'] > date('Y-m-d')) {
+            $erreurs['date_naissance'] = 'La date ne peut pas être dans le futur.';
+        }
+    }
+
+    // groupe : doit exister dans la base
+    $ids = array_map('intval', array_column($groupes, 'id'));
+    if (!in_array($d['groupe_sanguin_id'], $ids, true)) {
+        $erreurs['groupe_sanguin_id'] = 'Choisis un groupe sanguin valide.';
+    }
+
+    return $erreurs;   // vide = tout va bien
 }
 }

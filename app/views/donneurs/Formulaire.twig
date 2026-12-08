@@ -1,5 +1,6 @@
-{# modification si "donneur" existe, sinon création #}
 {% set edition = donneur is defined and donneur %}
+{# v = valeurs à afficher : ancien (tapé) sinon donneur (base) sinon vide #}
+{% set v = ancien is defined ? ancien : (edition ? donneur : {}) %}
 
 <h1>{{ edition ? 'Modifier le donneur' : 'Nouveau donneur' }}</h1>
 
@@ -7,36 +8,36 @@
       action="{{ edition ? '/donneurs/' ~ donneur.id ~ '/modifier' : '/donneurs/creer' }}">
 
     <label>Nom
-        <input type="text" name="nom" required
-               value="{{ edition ? donneur.nom : '' }}">
+        <input type="text" name="nom" value="{{ v.nom ?? '' }}">
     </label>
+    {% if erreurs.nom is defined %}<p style="color:red">{{ erreurs.nom }}</p>{% endif %}
 
     <label>Prénom
-        <input type="text" name="prenom" required
-               value="{{ edition ? donneur.prenom : '' }}">
+        <input type="text" name="prenom" value="{{ v.prenom ?? '' }}">
     </label>
+    {% if erreurs.prenom is defined %}<p style="color:red">{{ erreurs.prenom }}</p>{% endif %}
 
     <label>Date de naissance
-        <input type="date" name="date_naissance" required
-               value="{{ edition ? donneur.date_naissance : '' }}">
+        <input type="date" name="date_naissance" value="{{ v.date_naissance ?? '' }}">
     </label>
+    {% if erreurs.date_naissance is defined %}<p style="color:red">{{ erreurs.date_naissance }}</p>{% endif %}
 
     <label>Groupe sanguin
-        <select name="groupe_sanguin_id" required>
+        <select name="groupe_sanguin_id">
             {% for g in groupes %}
             <option value="{{ g.id }}"
-                {% if edition and g.id == donneur.groupe_sanguin_id %}selected{% endif %}>
+                {% if v.groupe_sanguin_id is defined and g.id == v.groupe_sanguin_id %}selected{% endif %}>
                 {{ g.libelle }}
             </option>
             {% endfor %}
         </select>
     </label>
+    {% if erreurs.groupe_sanguin_id is defined %}<p style="color:red">{{ erreurs.groupe_sanguin_id }}</p>{% endif %}
 
-   
     {% if not edition %}
-    <h2>Premier don </h2>
-    <label>Date du don <input type="date" name="date_don"></label>
-    <label>Quantité (ml) <input type="number" name="quantite_ml" placeholder="450"></label>
+    <h2>Son don </h2>
+    <label>Date du don <input type="date" name="date_don" value="{{ v.date_don ?? '' }}"></label>
+    <label>Quantité (ml) <input type="number" name="quantite_ml" value="{{ v.quantite_ml ?? '' }}"></label>
     <label>Statut
         <select name="statut">
             <option value="en_attente">en_attente</option>

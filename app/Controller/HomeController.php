@@ -31,4 +31,10 @@ class HomeController
             die("Erreur : " . $e->getMessage());
         }
     }
+
+    public function notfound(): void
+    {
+        $this->app->render('404');
+    }
+    
 }

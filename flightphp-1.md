@@ -125,9 +125,9 @@
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Liste | [ X] | 7-12-26 | ETU4016 |
-| Pagination | [ ] | … | … |
+| Pagination | [ X] | 7-12-26 | ETU4016 |
 | Détail | [X ] | 7-12-26  | ETU4016 |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
+| Page 404 pour un identifiant inexistant | [X ] |7-12-26  | ETU4016 |
 | Formulaire de création avec validation côté serveur | [ ] | … | … |
 | Modification | [X ] | 7-12-26  | ETU4016 |
 | Suppression avec confirmation | [ X] | 7-12-26  | ETU4016 |
