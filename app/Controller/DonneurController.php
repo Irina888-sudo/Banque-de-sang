@@ -156,4 +156,16 @@ class DonneurController
         'donneur' => $donneur,                       
     ]);
 }
+
+    public function supprimer($id): void
+{
+    $model = new ListeDonneur($this->db);
+    // le donneur existe-t-il ? sinon 404   
+    if (!$model->getById((int) $id)) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+    $model->supprimer((int) $id);
+    $this->app->redirect('/listeDonneurs');
+}
 }

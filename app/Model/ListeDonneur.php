@@ -105,5 +105,10 @@ public function update(int $id, array $donneur): bool
     return $stmt->execute($donneur);
 }
 
+public function supprimer(int $id): bool
+{
+    $stmt = $this->db->prepare("DELETE FROM donneurs WHERE id = :id");
+    return $stmt->execute(['id' => $id]);
+}
 
 }

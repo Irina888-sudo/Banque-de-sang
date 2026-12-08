@@ -14,26 +14,6 @@ SUPPRIMER
 
 ------------------------------
 
-<a href="/donneurs/{{ d.id }}/supprimer">Supprimer</a>
-
-
-$router->get('/donneurs/@id:[0-9]+/supprimer', [DonneurController::class, 'predelete']);
-
-function predelete($id): void
-    {
-        $model = new ListeDonneur($this->db);
-
-        // le donneur existe-t-il ? sinon 404
-        if (!$model->getById((int) $id)) {
-            $this->app->halt(404, 'Donneur not found');
-            return;
-        }else {
-            $this->app->render('donneurs/ConfirmationDelete', ['donneurs' => $donneurs]);
-        }
-
-    }
-
-
-
+        $router->post('/donneurs/@id:[0-9]+/supprimer', [DonneurController::class, 'supprimer']); // supprime le donneur
 
 
