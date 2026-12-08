@@ -24,6 +24,24 @@ class ListeDonneurController
         $model = new ListeDonneur($this->db);
         $donneurs = $model->getAll();
 
-        $this->app->render('ListDonneurs', ['donneurs' => $donneurs]);
+        $this->app->render('donneurs/ListDonneurs', ['donneurs' => $donneurs]);
     }
+
+    public function find($id): void
+{
+    $model = new ListeDonneur($this->db);
+    $donneur = $model->getById((int) $id);
+
+    if (!$donneur) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+
+    $dons = $model->getDons((int) $id);
+
+    $this->app->render('donneurs/DetailDonneur', [
+        'donneur' => $donneur,
+        'dons'    => $dons,
+    ]);
+}
 }

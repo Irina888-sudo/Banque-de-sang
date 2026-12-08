@@ -13,6 +13,7 @@
         <td>{{ d.prenom }}</td>
         <td>{{ d.date_naissance }}</td>
         <td>{{ d.libelle }}</td>
+        <td><a href="/donneurs/{{ d.id }}">Voir détails</a></td>
     </tr>
     {% endfor %}
 </table>

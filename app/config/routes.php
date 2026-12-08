@@ -23,6 +23,7 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/posts', [PostController::class, 'index']);
         $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
         $router->get('/listeDonneurs', [ListeDonneurController::class, 'ListeDonneur']);
+        $router->get('/donneurs/@id:[0-9]+', [ListeDonneurController::class, 'find']);
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);

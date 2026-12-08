@@ -1,0 +1,31 @@
+<h1>Détail du donneur</h1>
+
+{# infos d'UN donneur : vient de getById #}
+<p>Nom : {{ donneur.nom }}</p>
+<p>Prénom : {{ donneur.prenom }}</p>
+<p>Date de naissance : {{ donneur.date_naissance }}</p>
+<p>Groupe sanguin : {{ donneur.libelle }}</p>
+
+<h2>Ses dons</h2>
+
+{# dons : vient de getDons #}
+{% if dons|length > 0 %}
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Quantité (ml)</th>
+        <th>Statut</th>
+    </tr>
+    {% for don in dons %}
+    <tr>
+        <td>{{ don.date_don }}</td>
+        <td>{{ don.quantite_ml }}</td>
+        <td>{{ don.statut }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Aucun don pour ce donneur.</p>
+{% endif %}
+
+<a href="/listeDonneurs">Retour à la liste</a>
