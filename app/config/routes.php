@@ -32,5 +32,8 @@ $router->group('', function (Router $router) use ($config) {
 
         $router->get('/donneurs/creer', [DonneurController::class, 'creer']);    // affiche le formulaire
         $router->post('/donneurs/creer', [DonneurController::class, 'create']);  // insert dans la liste de donneurs
+
+        $router->get('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'modifier']); //affiche le formulaire pré-rempli
+        $router->post('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'update']); // reçoit le formulaire
     }
 }, [SecurityHeadersMiddleware::class]);

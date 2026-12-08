@@ -91,4 +91,51 @@ class DonneurController
             'groupes' => $model->getGroupes(),   
         ]);
     }
+
+    public function modifier($id): void   //formuliare pre-remplie
+    {
+    $model = new ListeDonneur($this->db);
+    $donneur = $model->getById((int) $id);
+
+    if (!$donneur) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+
+    $this->app->render('donneurs/Formulaire', [
+        'donneur' => $donneur,
+        'groupes' => $model->getGroupes(),   
+    ]);
+    }
+
+    public function update($id): void
+    {
+    $data = $this->app->request()->data;
+
+    // les clés = EXACTEMENT les :noms du SQL du model (pas une de plus)
+    $donneur = [
+        'nom' => trim((string) $data->nom),
+        'prenom' => trim((string) $data->prenom),
+        'date_naissance' => trim((string) $data->date_naissance),
+        'groupe_sanguin_id' => (int) $data->groupe_sanguin_id,
+    ];
+
+    if ($donneur['nom'] === '' || $donneur['prenom'] === ''
+        || $donneur['date_naissance'] === '' || $donneur['groupe_sanguin_id'] === 0) {
+        $this->app->halt(400, 'Missing required fields');
+        return;
+    }
+
+    $model = new ListeDonneur($this->db);
+
+    // le donneur existe-t-il ? sinon 404
+    if (!$model->getById((int) $id)) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+
+    $model->update((int) $id, $donneur);          // ← aucun SQL ici
+
+    $this->app->redirect('/donneurs/' . (int) $id);   // preuve : la fiche changée
+    }
 }

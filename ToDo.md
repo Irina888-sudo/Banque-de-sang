@@ -12,78 +12,59 @@ MODIFICATION
 
 
 
-J'ai changer le controlleu r en DonneurController
-
- <?php
-
-/**
- * Application routes.
- *
- * @var \flight\net\Router $router
- * @var \flight\Engine<object> $app
- * @var \App\Utils\Config $config
- */
-
-use App\Controller\HomeController;
-use App\Controller\PostController;
-use App\Middleware\SecurityHeadersMiddleware;
-use App\Utils\DatabaseFactory;
-use flight\net\Router;
-use App\Controller\ListeDonneurController;
-
-$router->group('', function (Router $router) use ($config) {
-    $router->get('/', [HomeController::class, 'index']);
-
-    // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
-    if (DatabaseFactory::isEnabled($config)) {
-        $router->get('/posts', [PostController::class, 'index']);
-        $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
-        $router->get('/listeDonneurs', [DonneurController::class, 'ListeDonneur']);
-        $router->get('/donneurs/@id:[0-9]+', [DonneurController::class, 'find']);
-
-        $router->group('/api', function (Router $router) {
-            $router->get('/posts', [PostController::class, 'apiIndex']);
-            $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
-        });
-
-        $router->post('/donneurs/creer', [DonneurController::class, 'create']);
-    }
-}, [SecurityHeadersMiddleware::class]);
+        $router->get('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'modifier']); 
 
 
-
-public function create(): void
+public function modifier($id): void
     {
-        $nom = $this->app->request()->data->nom;
-        $prenom = $this->app->request()->data->prenom;
-        $date_naissance = $this->app->request()->data->date_naissance;
-        $groupe_sanguin_id = (int) $this->app->request()->data->groupe_sanguin_id;
+        $model = new ListeDonneur($this->db);
+        $donneur = $model->getById((int) $id);
 
-        // Validation simple
-        if (empty($nom) || empty($prenom) || empty($date_naissance) || empty($groupe_sanguin_id)) {
-            $this->app->halt(400, 'Missing required fields');
+        if (!$donneur) {
+            $this->app->halt(404, 'Donneur not found');
             return;
         }
 
-        // Insertion dans la base de données
-        $stmt = $this->db->prepare(
-            "INSERT INTO donneurs (nom, prenom, date_naissance, groupe_sanguin_id)
-             VALUES (:nom, :prenom, :date_naissance, :groupe_sanguin_id)"
-        );
-        $stmt->execute([
-            'nom' => $nom,
-            'prenom' => $prenom,
-            'date_naissance' => $date_naissance,
-            'groupe_sanguin_id' => $groupe_sanguin_id,
+        $this->app->render('donneurs/Formulaire', [
+            'donneur' => $donneur,
+            'groupes' => $model->update(),
+            'edition' => true,
         ]);
-
-        // Redirection vers la liste des donneurs après création
-        $this->app->redirect('/listeDonneurs');
     }
 
+  public function update(int $id, array $donneur): bool {
+    $stmt = $this->db->prepare(
+        "UPDATE donneurs
+         SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance, groupe_sanguin_id = :groupe_sanguin_id
+         WHERE id = :id"
+    );
+    $donneur['id'] = $id; 
+    return $stmt->execute($donneur);
+}  
 
-    Et comment gerer l'ajout du detail de donneurs dans ce create ? 
+public function update(int $id, array $donneur): bool {
+    $stmt = $this->db->prepare(
+        "UPDATE donneurs
+         SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance, groupe_sanguin_id = :groupe_sanguin_id
+         WHERE id = :id"
+    );
+    $donneur['id'] = $id; 
+    $stmt->execute($donneur);
+    $donneurId = (int) $this->db->$id;
+    if ($don !== null) {
+            $stmtDon = $this->db->prepare(
+                "UPDATE dons (donneur_id, date_don, quantite_ml, statut)
+                 SET donneur_id = :donneur_id, date_don = :date_don, quantite_ml = :quantite_ml, statut = :statut
+                 WHERE donneur_id = :donneur_id"
+            );
+            $don['donneur_id'] = $donneurId;   // on lie le don au donneur
+            $stmtDon->execute($don);
+        }
+
+    return true;
+}
 
 
 
-   Rectifier et donner moi la rendu finale avec comentaires  ala partie ou j'ai fait l'erreur 
+
+

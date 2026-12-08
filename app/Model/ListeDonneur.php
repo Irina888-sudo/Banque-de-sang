@@ -91,4 +91,19 @@ public function creer(array $donneur, ?array $don = null): int
         throw $e;   // le controller décidera quoi répondre
     }
 }
+
+public function update(int $id, array $donneur): bool
+{
+    $stmt = $this->db->prepare(
+        "UPDATE donneurs
+         SET nom = :nom, prenom = :prenom,
+             date_naissance = :date_naissance,
+             groupe_sanguin_id = :groupe_sanguin_id
+         WHERE id = :id"                      
+    );
+    $donneur['id'] = $id;                      
+    return $stmt->execute($donneur);
+}
+
+
 }
