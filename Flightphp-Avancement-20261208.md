@@ -71,8 +71,8 @@ Quantite de sang dans un don *(quantite_ml > 0)*
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Tables `Order` et `OrderLine` ajoutées au schéma | [x] | … | 4110 |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
-| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
+| Création d'une commande avec plusieurs lignes | [x] | … | 4110 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [x] | … | 4110 |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
 | Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |

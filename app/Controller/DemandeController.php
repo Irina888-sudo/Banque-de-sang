@@ -14,6 +14,17 @@ class DemandeController
         private SimplePdo $db
     ) {}
 
+    public function index(): void
+    {
+        $demandeModel = new Demande($this->db);
+
+        $demandes = $demandeModel->getAll();
+
+        $this->app->render('demandes/index', [
+            'demandes' => $demandes
+        ]);
+    }
+
     public function create(): void
     {
         $hopitaux = $this->db->query(
@@ -45,5 +56,31 @@ class DemandeController
         );
 
         $this->app->redirect('/demandes/create');
+    }
+
+    public function show(string $id): void
+    {
+        $id = (int) $id;
+
+        $demandeModel = new Demande($this->db);
+
+        $lignes = $demandeModel->getLignes($id);
+
+        $demande = $demandeModel->getById($id);
+
+        $total = $demandeModel->getTotal($id);
+
+        $demande = $demandeModel->getById($id);
+
+        if ($demande === null) {
+            $this->app->halt(404, 'Demande introuvable');
+            return;
+        }
+
+        $this->app->render('demandes/show', [
+            'total' => $total,
+            'lignes' => $lignes,
+            'demande' => $demande
+        ]);
     }
 }

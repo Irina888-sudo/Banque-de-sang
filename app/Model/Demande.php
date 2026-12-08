@@ -73,4 +73,51 @@ class Demande
 
         return (float) $result['tarif_unitaire'];
     }
+
+    public function getTotal(int $demandeId): float
+    {
+        $result = $this->db->runQuery(
+            "SELECT SUM(cout_estimatif) AS total
+            FROM lignes_demande
+            WHERE demande_id = ? AND deleted_at IS NULL",
+            [$demandeId]
+        )->fetch();
+
+        return (float) ($result['total'] ?? 0);
+    }
+
+    public function getLignes(int $demandeId): array
+    {
+        return $this->db->runQuery(
+            "SELECT ld.*, gs.libelle
+            FROM lignes_demande ld
+            JOIN groupes_sanguins gs ON gs.id = ld.groupe_sanguin_id
+            WHERE ld.demande_id = ? AND ld.deleted_at IS NULL",
+            [$demandeId]
+        )->fetchAll();
+    }
+
+    public function getById(int $id): ?array
+    {
+        $result = $this->db->runQuery(
+            "SELECT d.*, h.nom AS hopital_nom, h.localisation
+            FROM demandes d
+            JOIN hopitaux h ON h.id = d.hopital_id
+            WHERE d.id = ? AND d.deleted_at IS NULL",
+            [$id]
+        )->fetch();
+
+        return $result ?: null;
+    }
+
+    public function getAll(): array
+    {
+        return $this->db->query(
+            "SELECT d.*, h.nom AS hopital_nom
+            FROM demandes d
+            JOIN hopitaux h ON h.id = d.hopital_id
+            WHERE d.deleted_at IS NULL
+            ORDER BY d.date_demande DESC"
+        )->fetchAll();
+    }
 }

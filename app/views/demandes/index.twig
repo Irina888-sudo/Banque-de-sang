@@ -1,0 +1,29 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+    <h1>Liste des demandes</h1>
+
+    <a href="/demandes/create">Nouvelle demande</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Hôpital</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+
+        {% for demande in demandes %}
+            <tr>
+                <td>{{ demande.id }}</td>
+                <td>{{ demande.hopital_nom }}</td>
+                <td>{{ demande.date_demande }}</td>
+                <td>{{ demande.statut }}</td>
+                <td>
+                    <a href="/demandes/{{ demande.id }}">Détail</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

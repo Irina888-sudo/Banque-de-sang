@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+    <h1>Détail de la demande</h1>
+    <p>Hôpital : {{ demande.hopital_nom }}</p>
+    <p>Localisation : {{ demande.localisation }}</p>
+    <p>Date : {{ demande.date_demande }}</p>
+    <p>Statut : {{ demande.statut }}</p>
+
+    <p>Total estimé : {{ total }}</p>
+
+    <h2>Groupes sanguins demandés</h2>
+
+    <table>
+        <tr>
+            <th>Groupe</th>
+            <th>Quantité (ml)</th>
+            <th>Coût estimé</th>
+        </tr>
+
+        {% for ligne in lignes %}
+            <tr>
+                <td>{{ ligne.libelle }}</td>
+                <td>{{ ligne.quantite_ml }}</td>
+                <td>{{ ligne.cout_estimatif }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/demandes/create">Retour</a>
+{% endblock %}

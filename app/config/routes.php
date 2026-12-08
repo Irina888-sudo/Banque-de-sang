@@ -36,6 +36,8 @@ $router->group('', function (Router $router) use ($config) {
         //DEMANDE de sang
         $router->get('/demandes/create', [DemandeController::class, 'create']); //afficher le formulaire
         $router->post('/demandes/store', [DemandeController::class, 'store']); //enregistrer
+        $router->get('/demandes/@id:[0-9]+', [DemandeController::class, 'show']);// total d'une commande
+        $router->get('/demandes', [DemandeController::class, 'index']);
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);
