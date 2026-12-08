@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (nom, prénom) | Irina888-sudo |
+| ETU 1 (numéro étudiant du membre 1) | 4016 |
+| Membre 2 (nom, prénom) | SandroAndrianina |
+| ETU 2 (numéro étudiant du membre 2) | 4110 |
+| Contexte choisi (gargote, papeterie, autre) | Banque de sang |
+| Nom du projet | Ra Iray Aina |
+| Adresse du dépôt Git | https://github.com/Irina888-sudo/Banque-de-sang.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
