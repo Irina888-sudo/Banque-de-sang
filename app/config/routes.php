@@ -35,5 +35,8 @@ $router->group('', function (Router $router) use ($config) {
 
         $router->get('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'modifier']); //affiche le formulaire pré-rempli
         $router->post('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'update']); // reçoit le formulaire
+
+        $router->get('/donneurs/@id:[0-9]+/supprimer', [DonneurController::class, 'predelete']); // supprime le donneur
+       
     }
 }, [SecurityHeadersMiddleware::class]);

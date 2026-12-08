@@ -1,68 +1,37 @@
-CRÉATION
-(1) GET  /donneurs/creer   --> Controller 'creer'        [routes.php]
-(2) Controller --> Model : liste des groupes sanguins     [pour le <select>]
-(3) render('donneurs/Formulaire', [...])                  [view]
-(4) POST /donneurs         --> Controller 'enregistrer'   [routes.php]
-(5) Controller --> Model : INSERT                         [Model]
-(6) redirect --> /listeDonneurs                           [preuve : nouvelle ligne]
-
-MODIFICATION
-(7) GET  /donneurs/@id/modifier --> getById --> même formulaire pré-rempli
-(8) POST /donneurs/@id          --> UPDATE --> redirect
+Guider moi comment faire je vous envoie apres ce que j ai fait et vous rectifier avce le rendu final avec commentaires d'explications selon mes erreurs
 
 
+CONFIRMER
+(1) Liste --> lien "Supprimer" --> GET /donneurs/5/supprimer     [ListDonneurs.twig]
+(2) Controller --> getById(5) --> absent ? halt(404)             [Model]
+(3) render(page de confirmation) --> bouton "Oui" + lien Annuler [nouvelle view]
 
-        $router->get('/donneurs/@id:[0-9]+/modifier', [DonneurController::class, 'modifier']); 
+SUPPRIMER
+(4) POST /donneurs/5/supprimer --> méthode de suppression        [routes.php + Controller]
+(5) Controller --> $model->delete(5)                             [Model : DELETE ... WHERE]
+(6) redirect --> /listeDonneurs                                  [preuve : ligne disparue]
 
 
-public function modifier($id): void
+------------------------------
+
+<a href="/donneurs/{{ d.id }}/supprimer">Supprimer</a>
+
+
+$router->get('/donneurs/@id:[0-9]+/supprimer', [DonneurController::class, 'predelete']);
+
+function predelete($id): void
     {
         $model = new ListeDonneur($this->db);
-        $donneur = $model->getById((int) $id);
 
-        if (!$donneur) {
+        // le donneur existe-t-il ? sinon 404
+        if (!$model->getById((int) $id)) {
             $this->app->halt(404, 'Donneur not found');
             return;
+        }else {
+            $this->app->render('donneurs/ConfirmationDelete', ['donneurs' => $donneurs]);
         }
 
-        $this->app->render('donneurs/Formulaire', [
-            'donneur' => $donneur,
-            'groupes' => $model->update(),
-            'edition' => true,
-        ]);
     }
-
-  public function update(int $id, array $donneur): bool {
-    $stmt = $this->db->prepare(
-        "UPDATE donneurs
-         SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance, groupe_sanguin_id = :groupe_sanguin_id
-         WHERE id = :id"
-    );
-    $donneur['id'] = $id; 
-    return $stmt->execute($donneur);
-}  
-
-public function update(int $id, array $donneur): bool {
-    $stmt = $this->db->prepare(
-        "UPDATE donneurs
-         SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance, groupe_sanguin_id = :groupe_sanguin_id
-         WHERE id = :id"
-    );
-    $donneur['id'] = $id; 
-    $stmt->execute($donneur);
-    $donneurId = (int) $this->db->$id;
-    if ($don !== null) {
-            $stmtDon = $this->db->prepare(
-                "UPDATE dons (donneur_id, date_don, quantite_ml, statut)
-                 SET donneur_id = :donneur_id, date_don = :date_don, quantite_ml = :quantite_ml, statut = :statut
-                 WHERE donneur_id = :donneur_id"
-            );
-            $don['donneur_id'] = $donneurId;   // on lie le don au donneur
-            $stmtDon->execute($don);
-        }
-
-    return true;
-}
 
 
 

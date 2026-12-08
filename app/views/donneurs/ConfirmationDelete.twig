@@ -1,0 +1,13 @@
+<h1>Supprimer ce donneur ?</h1>
+
+{# on montre QUI sera supprimé : vient de predelete #}
+<p>Nom : {{ donneur.nom }}</p>
+<p>Prénom : {{ donneur.prenom }}</p>
+<p>Groupe sanguin : {{ donneur.libelle }}</p>
+
+<p><strong>Attention : cette action est définitive.</strong></p>
+
+<form method="post" action="/donneurs/{{ donneur.id }}/supprimer">
+    <button type="submit">Oui, supprimer</button>
+    <a href="/listeDonneurs">Annuler</a>
+</form>

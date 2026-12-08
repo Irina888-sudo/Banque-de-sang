@@ -27,6 +27,7 @@ class DonneurController
         $this->app->render('donneurs/ListDonneurs', ['donneurs' => $donneurs]);
     }
 
+
     public function find($id): void
     {
     $model = new ListeDonneur($this->db);
@@ -133,9 +134,26 @@ class DonneurController
         $this->app->halt(404, 'Donneur not found');
         return;
     }
-
     $model->update((int) $id, $donneur);          // ← aucun SQL ici
-
     $this->app->redirect('/donneurs/' . (int) $id);   // preuve : la fiche changée
     }
+
+
+
+    public function predelete($id): void                 
+{
+    $model = new ListeDonneur($this->db);
+    $donneur = $model->getById((int) $id);          
+
+    // le donneur existe-t-il ? sinon 404
+    if (!$donneur) {
+        $this->app->halt(404, 'Donneur not found');
+        return;
+    }
+   
+
+    $this->app->render('donneurs/ConfirmationDelete', [
+        'donneur' => $donneur,                       
+    ]);
+}
 }
