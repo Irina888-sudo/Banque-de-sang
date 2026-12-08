@@ -53,9 +53,9 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [ ] | … | … |
-| Liste des produits avec leur catégorie | [ ] | … | … |
-| Détail d'un produit | [ ] | … | … |
+| Tables `Category` et `Product` ajoutées au schéma | [x] | … | 4110 |
+| Liste des produits avec leur catégorie | [x] | … | 4110 |
+| Détail d'un produit | [x] | … | 4110 |
 | Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 

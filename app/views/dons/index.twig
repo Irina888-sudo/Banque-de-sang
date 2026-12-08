@@ -23,6 +23,8 @@
                 <td>{{ don.quantite_ml }}</td>
                 <td>{{ don.date_don }}</td>
                 <td>{{ don.statut }}</td>
+                <td><a href="/dons/{{ don.id }}/edit">Modifier</a></td>
+                <td><a href="/dons/{{ don.id }}">Détails</a></td>
             </tr>
         {% else %}
             <tr>
@@ -31,4 +33,6 @@
         {% endfor %}
     </tbody>
 </table>
+
+<a href="/dons/create">Nouveau don</a>
 {% endblock %}

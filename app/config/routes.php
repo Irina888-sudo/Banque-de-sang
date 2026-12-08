@@ -24,7 +24,13 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/posts', [PostController::class, 'index']);
         $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
 
+        // DON de sang
         $router->get('/dons', [DonController::class, 'index']);
+        $router->get('/dons/@id:[0-9]+', [DonController::class, 'show']);
+        $router->get('/dons/create', [DonController::class, 'create']);
+        $router->get('/dons/@id:[0-9]+/edit', [DonController::class, 'edit']);
+        $router->post('/dons/store', [DonController::class, 'store']);
+        $router->post('/dons/@id:[0-9]+/update', [DonController::class, 'update']);
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);
