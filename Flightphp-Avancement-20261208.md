@@ -53,15 +53,16 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [x] | … | 4110 |
-| Liste des produits avec leur catégorie | [x] | … | 4110 |
-| Détail d'un produit | [x] | … | 4110 |
-| Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
+| Tables `Category` et `Product` ajoutées au schéma | [x] | 08/12/2026 | 4110 |
+| Liste des produits avec leur catégorie | [x] | 08/12/2026 | 4110 |
+| Détail d'un produit | [x] | 08/12/2026 | 4110 |
+| Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | 4110 |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
-…
+Le groupe sanguin d'un don depend du donneur, donc : *dons.donneur_id* référence *donneurs.id*
+Quantite de sang dans un don *(quantite_ml > 0)*
 
 ---
 
@@ -69,7 +70,7 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | … | 4110 |
 | Création d'une commande avec plusieurs lignes | [ ] | … | … |
 | Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
@@ -80,7 +81,9 @@
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Le total d'une demande est calculé en additionnant les coûts estimatifs de toutes ses lignes (quantite_ml × cout_unitaire).
+Le coût unitaire est copié depuis le tarif du groupe sanguin au moment de la demande.
+Cela permet de conserver l'historique des tarifs, même si ceux-ci changent ultérieurement. (denormalisation)
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
