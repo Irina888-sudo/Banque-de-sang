@@ -128,7 +128,7 @@
 | Pagination | [ X] | 7-12-26 | ETU4016 |
 | Détail | [X ] | 7-12-26  | ETU4016 |
 | Page 404 pour un identifiant inexistant | [X ] |7-12-26  | ETU4016 |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
+| Formulaire de création avec validation côté serveur | [X ] | 7-12-26 | ETU4016 |
 | Modification | [X ] | 7-12-26  | ETU4016 |
 | Suppression avec confirmation | [ X] | 7-12-26  | ETU4016 |
 
