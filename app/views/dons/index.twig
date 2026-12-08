@@ -1,0 +1,34 @@
+
+{% extends 'layout.twig' %}
+
+{% block body %}
+<h1>Liste des dons</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Donneur</th>
+            <th>Groupe sanguin</th>
+            <th>Quantité (ml)</th>
+            <th>Date</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for don in dons %}
+            <tr>
+                <td>{{ don.prenom }} {{ don.nom }}</td>
+                <td>{{ don.groupe_sanguin }}</td>
+                <td>{{ don.quantite_ml }}</td>
+                <td>{{ don.date_don }}</td>
+                <td>{{ don.statut }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Aucun don enregistré.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
