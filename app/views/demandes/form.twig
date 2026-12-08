@@ -1,0 +1,50 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+<h1>Nouvelle demande de sang</h1>
+
+<form method="POST" action="/demandes/store">
+
+    <label>Hôpital</label>
+    <select name="hopital_id" required>
+        {% for hopital in hopitaux %}
+            <option value="{{ hopital.id }}">
+                {{ hopital.nom }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Date de la demande</label>
+    <input type="date" name="date_demande" required>
+
+    <h2>Lignes de demande</h2>
+
+    <div id="lignes" data-groupes='{{ groupes|json_encode|e("html_attr") }}'>
+        <div class="ligne">
+            <label>Groupe sanguin</label>
+            <select name="lignes[0][groupe_sanguin_id]" required>
+                {% for groupe in groupes %}
+                    <option value="{{ groupe.id }}">
+                        {{ groupe.libelle }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Quantité (ml)</label>
+            <input type="number" name="lignes[0][quantite_ml]"
+                   min="1" required>
+        </div>
+    </div>
+
+    <button type="button" id="ajouter-ligne">
+        + Ajouter un groupe sanguin
+    </button>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a href="/demandes/create">Retour</a>
+
+<script nonce="{{ csp_nonce }}" src="/assets/js/demande.js"></script>
+
+{% endblock %}

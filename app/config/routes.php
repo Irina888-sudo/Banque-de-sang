@@ -15,6 +15,7 @@ use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
 use App\Controller\DonController;
+use App\Controller\DemandeController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -31,6 +32,10 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/dons/@id:[0-9]+/edit', [DonController::class, 'edit']);
         $router->post('/dons/store', [DonController::class, 'store']);
         $router->post('/dons/@id:[0-9]+/update', [DonController::class, 'update']);
+
+        //DEMANDE de sang
+        $router->get('/demandes/create', [DemandeController::class, 'create']); //afficher le formulaire
+        $router->post('/demandes/store', [DemandeController::class, 'store']); //enregistrer
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);
