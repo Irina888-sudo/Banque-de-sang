@@ -22,3 +22,41 @@
     </tr>
     {% endfor %}
 </table>
+
+
+<!-- PAGINATION -->
+
+<div class="pagination">
+
+    {# Bouton précédent #}
+    {% if page > 1 %}
+        <a href="/listeDonneurs?page={{ page - 1 }}">
+            ← Précédent
+        </a>
+    {% endif %}
+
+    {# Numéros des pages #}
+    {% if totalPages > 0 %}
+        {% for i in 1..totalPages %}
+
+            {% if i == page %}
+                <strong>{{ i }}</strong>
+            {% else %}
+                <a href="/listeDonneurs?page={{ i }}">
+                    {{ i }}
+                </a>
+            {% endif %}
+
+        {% endfor %}
+    {% endif %}
+
+    {# Bouton suivant #}
+    {% if page < totalPages %}
+        <a href="/listeDonneurs?page={{ page + 1 }}">
+            Suivant →
+        </a>
+    {% endif %}
+
+</div>
+
+

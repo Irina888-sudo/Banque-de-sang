@@ -19,13 +19,40 @@ class DonneurController
         $this->db = $db;
     }
 
-    public function ListeDonneur(): void
-    {
-        $model = new ListeDonneur($this->db);
-        $donneurs = $model->getAll();
+    
+public function ListeDonneur(): void
+{
+    $model = new ListeDonneur($this->db);
 
-        $this->app->render('donneurs/ListDonneurs', ['donneurs' => $donneurs]);
-    }
+    // 1. Nombre de donneurs par page
+    $limit = 10;
+
+    // 2. Récupérer le numéro de page
+    $page = max(1, (int) ($_GET['page'] ?? 1));
+
+    // 3. Compter tous les donneurs
+    $totalDonneurs = $model->countAll();
+
+    // 4. Calculer le nombre total de pages
+    $totalPages = (int) ceil($totalDonneurs / $limit);
+
+    // 5. Éviter de dépasser la dernière page
+    $page = min($page, max(1, $totalPages));
+
+    // 6. Calculer OFFSET
+    $offset = ($page - 1) * $limit;
+
+    // 7. Récupérer les donneurs de cette page
+    $donneurs = $model->getAll($limit, $offset);
+
+    // 8. Envoyer les données à Twig
+    $this->app->render('donneurs/ListDonneurs', [
+        'donneurs' => $donneurs,
+        'page' => $page,
+        'totalPages' => $totalPages
+    ]);
+}
+
 
 
     public function find($id): void

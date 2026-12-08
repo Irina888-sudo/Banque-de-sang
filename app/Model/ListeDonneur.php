@@ -16,16 +16,35 @@ class ListeDonneur
         $this->db = $db;
     }
 
-    public function getAll(): array
+   
+public function getAll(int $limit, int $offset): array
 {
-    // colonnes NOMMÉES : d.id ne s'écrase plus
-    $stmt = $this->db->query(
+    $stmt = $this->db->prepare(
         "SELECT d.id, d.nom, d.prenom, g.libelle
          FROM donneurs d
-         JOIN groupes_sanguins g ON d.groupe_sanguin_id = g.id"
+         JOIN groupes_sanguins g
+         ON d.groupe_sanguin_id = g.id
+         ORDER BY d.id DESC
+         LIMIT :limit OFFSET :offset"
     );
+
+    $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+    $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+
+    $stmt->execute();
+
     return $stmt->fetchAll(\PDO::FETCH_ASSOC);
 }
+
+public function countAll(): int
+{
+    $stmt = $this->db->query(
+        "SELECT COUNT(*) FROM donneurs"
+    );
+
+    return (int) $stmt->fetchColumn();
+}
+
 
 public function getById(int $id): ?array
 {

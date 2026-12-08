@@ -124,13 +124,13 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
+| Liste | [ X] | 7-12-26 | ETU4016 |
 | Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
+| Détail | [X ] | 7-12-26  | ETU4016 |
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
 | Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Modification | [X ] | 7-12-26  | ETU4016 |
+| Suppression avec confirmation | [ X] | 7-12-26  | ETU4016 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
