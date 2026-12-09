@@ -90,9 +90,6 @@ class DemandeController
 
         $demandeModel = new Demande($this->db);
 
-        var_dump($demandeModel->updateStatut(4, 'validee'));
-        exit;
-
         $success = $demandeModel->updateStatut(
             (int) $id,
             $data->statut
@@ -105,4 +102,45 @@ class DemandeController
 
         $this->app->redirect('/demandes/' . $id);
     }
+
+    public function edit(string $id): void
+    {
+        $id = (int) $id;
+        $demandeModel = new Demande($this->db);
+
+        $demande = $demandeModel->getById($id);
+
+        if (!$demande) {
+            $this->app->halt(404, 'Demande introuvable');
+            return;
+        }
+
+        $lignes = $demandeModel->getLignes($id);
+
+        $groupes = $demandeModel->getGroupes();
+
+        $this->app->render('demandes/edit', [
+            'demande' => $demande,
+            'lignes' => $lignes,
+            'groupes' => $groupes
+        ]);
+    }
+
+public function update(string $id): void
+{
+    $data = $this->app->request()->data;
+
+    // var_dump($data->nouvelles_lignes);
+    // exit;
+
+    $demandeModel = new Demande($this->db);
+
+    $demandeModel->updateLignes(
+        (int) $id,
+        $data->lignes ?? [],
+        $data->nouvelles_lignes ?? []
+    );
+
+    $this->app->redirect('/demandes/' . $id);
+}
 }

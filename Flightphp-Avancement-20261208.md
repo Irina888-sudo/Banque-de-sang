@@ -70,12 +70,12 @@ Quantite de sang dans un don *(quantite_ml > 0)*
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | … | 4110 |
-| Création d'une commande avec plusieurs lignes | [x] | … | 4110 |
-| Prix unitaire copié dans la ligne (`unit_price`) | [x] | … | 4110 |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 08/12/2026 | 4110 |
+| Création d'une commande avec plusieurs lignes | [x] | 08/12/2026 | 4110 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [x] | 08/12/2026 | 4110 |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
-| Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 08/12/2026 | 4110 |
+| Liste et détail d'une commande avec le client et les lignes | [x] | 08/12/202 | 4110 |
 | Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |
 

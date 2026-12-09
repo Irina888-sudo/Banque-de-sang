@@ -1,0 +1,63 @@
+
+{% extends 'layout.twig' %}
+
+{% block body %}
+    <h1>Modifier la demande #{{ demande.id }}</h1>
+
+    <p>Hôpital : {{ demande.hopital_nom }}</p>
+    <p>Date : {{ demande.date_demande }}</p>
+
+    <form method="POST" action="/demandes/{{ demande.id }}/update">
+
+        <h2>Lignes actuelles</h2>
+
+        {% for ligne in lignes %}
+            <div>
+                <label>{{ ligne.libelle }}</label>
+
+                <input
+                    type="number"
+                    name="lignes[{{ ligne.id }}][quantite_ml]"
+                    value="{{ ligne.quantite_ml }}"
+                    min="1"
+                    required
+                >
+            </div>
+        {% endfor %}
+
+        <h2>Ajouter une ligne</h2>
+
+        <div
+            id="nouvelles-lignes"
+            data-groupes="{{ groupes|json_encode|e('html_attr') }}"
+        >
+            <div class="ligne">
+                <select name="nouvelles_lignes[0][groupe_sanguin_id]">
+                    {% for groupe in groupes %}
+                        <option value="{{ groupe.id }}">
+                            {{ groupe.libelle }} — {{ groupe.tarif_unitaire }} Ar/ml
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <input
+                    type="number"
+                    name="nouvelles_lignes[0][quantite_ml]"
+                    min="1"
+                    placeholder="Quantité en ml"
+                >
+            </div>
+        </div>
+
+        <button type="button" id="ajouter-ligne">
+            + Ajouter un groupe sanguin
+        </button>
+
+        <button type="submit">
+            Enregistrer les modifications
+        </button>
+
+    </form>
+
+    <script nonce="{{ csp_nonce }}" src="/assets/js/demande.js"></script>
+{% endblock %}

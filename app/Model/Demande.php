@@ -149,4 +149,67 @@ class Demande
 
         return true;
     }
+
+    public function getGroupes(): array
+    {
+        return $this->db->query(
+            "SELECT id, libelle, tarif_unitaire
+            FROM groupes_sanguins
+            WHERE deleted_at IS NULL"
+        )->fetchAll();
+    }
+
+    public function updateLignes(
+        int $demandeId,
+        array $lignes,
+        array $nouvellesLignes
+    ): void
+    {
+        $this->db->beginTransaction();
+
+        try {
+            foreach ($lignes as $ligneId => $ligne) {
+                $quantite = (int) $ligne['quantite_ml'];
+
+                if ($quantite <= 0) {
+                    throw new \InvalidArgumentException("Quantité invalide.");
+                }
+
+                $this->db->runQuery(
+                    "UPDATE lignes_demande
+                    SET quantite_ml = ?, cout_estimatif = quantite_ml * cout_unitaire
+                    WHERE id = ? AND demande_id = ? AND deleted_at IS NULL",
+                    [$quantite, $ligneId, $demandeId]
+                );
+            }
+
+            foreach ($nouvellesLignes as $ligne) {
+                $groupeId = (int) ($ligne['groupe_sanguin_id'] ?? 0);
+                $quantite = (int) ($ligne['quantite_ml'] ?? 0);
+
+                if (empty($ligne['quantite_ml'])) {
+                    continue;
+                }
+
+                if ($groupeId <= 0 || $quantite <= 0) {
+                    throw new \InvalidArgumentException("Nouvelle ligne invalide.");
+                }
+
+                $tarif = $this->getTarifUnitaire($groupeId);
+
+                $this->db->runQuery(
+                    "INSERT INTO lignes_demande
+                    (demande_id, groupe_sanguin_id, quantite_ml, cout_unitaire, cout_estimatif)
+                    VALUES (?, ?, ?, ?, ?)",
+                    [$demandeId, $groupeId, $quantite, $tarif, $quantite * $tarif]
+                );
+            }
+
+            $this->db->commit();
+
+        } catch (\Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
 }

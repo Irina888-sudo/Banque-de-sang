@@ -28,6 +28,8 @@
         {% endfor %}
     </table>
 
+    <a href="/demandes/{{ demande.id }}/edit">Modifier la demande</a>
+
     {% if demande.statut in ['en_attente', 'validee'] %}
         <form method="POST" action="/demandes/{{ demande.id }}/statut">
             <label for="statut">Changer le statut :</label>

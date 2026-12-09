@@ -1,7 +1,14 @@
-const lignes = document.getElementById('lignes');
+const lignes = document.getElementById('lignes')
+    || document.getElementById('nouvelles-lignes');
 const groupes = JSON.parse(lignes.dataset.groupes);
 
-let index = 1;
+let index = lignes.id === 'nouvelles-lignes'
+    ? lignes.querySelectorAll('.ligne').length
+    : 1;
+
+const prefix = lignes.id === 'nouvelles-lignes'
+    ? 'nouvelles_lignes'
+    : 'lignes';
 
 document.getElementById('ajouter-ligne').addEventListener('click', () => {
     const ligne = document.createElement('div');
@@ -13,13 +20,17 @@ document.getElementById('ajouter-ligne').addEventListener('click', () => {
 
     ligne.innerHTML = `
         <label>Groupe sanguin</label>
-        <select name="lignes[${index}][groupe_sanguin_id]" required>
+        <select name="${prefix}[${index}][groupe_sanguin_id]" required>
             ${options}
         </select>
 
         <label>Quantité (ml)</label>
-        <input type="number" name="lignes[${index}][quantite_ml]"
-               min="1" required>
+        <input
+            type="number"
+            name="${prefix}[${index}][quantite_ml]"
+            min="1"
+            required
+        >
     `;
 
     lignes.appendChild(ligne);
