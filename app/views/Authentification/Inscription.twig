@@ -1,0 +1,23 @@
+<h1>Inscription</h1>
+
+<form method="post" action="/inscription">
+
+    <label>Email
+        <input type="email" name="email" value="{{ ancien.email ?? '' }}">
+    </label>
+    {% if erreurs.email is defined %}<p style="color:red">{{ erreurs.email }}</p>{% endif %}
+
+    
+    <label>Mot de passe
+        <input type="password" name="mot_de_passe">
+    </label>
+    {% if erreurs.mot_de_passe is defined %}<p style="color:red">{{ erreurs.mot_de_passe }}</p>{% endif %}
+
+    <label>Confirmer le mot de passe
+        <input type="password" name="confirmation">
+    </label>
+    {% if erreurs.confirmation is defined %}<p style="color:red">{{ erreurs.confirmation }}</p>{% endif %}
+
+    <button type="submit">S'inscrire</button>
+    <a href="/connexion">Déjà un compte ?</a>
+</form>

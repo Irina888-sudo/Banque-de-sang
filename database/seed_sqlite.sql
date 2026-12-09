@@ -23,3 +23,9 @@ INSERT INTO demandes (hopital_id, groupe_sanguin_id, quantite, date_demande, sta
 (1, (SELECT id FROM groupes_sanguins WHERE libelle = 'O+'), 2, '2026-12-03', 'en_attente'),
 (2, (SELECT id FROM groupes_sanguins WHERE libelle = 'A+'), 1, '2026-12-04', 'validee'),
 (3, (SELECT id FROM groupes_sanguins WHERE libelle = 'B+'), 2, '2026-12-05', 'refusee');
+
+
+INSERT INTO utilisateurs (email, mot_de_passe, role) VALUES
+('admin@gmail.com', '$2y$10$3w3S7CmrlaClXgrd7AqhxeNHOKzjhztJeFoMUTwn/TuEtj/8PC7VK', 'admin'),
+('user@gmail.com', '$2y$10$ziBCZzBeBFOqAKuomHi44.5mQIrF76RlknKFEQvuu6BQX/ThXMogm', 'utilisateur');
+('manager@gmail.com', '$2y$10$COURWoybHQ5M.D3GCM2ZsOd2TDcYIIz6ycLlCQ/4Bryu1QeAccyv.', 'gestionnaire');

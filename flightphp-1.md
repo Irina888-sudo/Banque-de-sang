@@ -142,8 +142,8 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
+| Inscription | [X ] | 9/12/25 | ETU4016|
+| Connexion avec mot de passe haché | [ X] | 9/12/25 | ETU4016 |
 | Déconnexion | [ ] | … | … |
 | Protection des pages selon le rôle | [ ] | … | … |
 | Contrôle des droits sur chaque route | [ ] | … | … |

@@ -10,6 +10,17 @@ CREATE TABLE IF NOT EXISTS groupes_sanguins (
     deleted_at TEXT DEFAULT NULL
 );
 
+CREATE TABLE IF NOT EXISTS utilisateurs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    mot_de_passe TEXT NOT NULL,          
+    role TEXT NOT NULL DEFAULT 'utilisateur'
+        CHECK (role IN ('utilisateur', 'gestionnaire', 'admin')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,   
+    deleted_at TEXT DEFAULT NULL                          
+);
+
 CREATE TABLE IF NOT EXISTS donneurs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom TEXT NOT NULL,

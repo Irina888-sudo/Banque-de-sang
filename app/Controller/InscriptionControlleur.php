@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 namespace App\Controller;
-
-use App\Model\ListeDonneur;
 use flight\database\SimplePdo;
 use flight\Engine;
 
@@ -20,13 +18,60 @@ class InscriptionController
     }
 
     public function inscription(): void
-{
-    $model = new ListeDonneur($this->db);
+    {
+     
+        $this->app->render('Authentification/Inscription', [
+            'erreurs' => [],
+            'ancien'  => [],
+        ]);
+    }
 
-    $this->app->render('donneurs/Inscription', [
-        'groupesSanguins' => $model->getGroupes(),  
-        'erreurs' => [],
-        'v' => [],
-    ]);
+    public function enregistrer(): void
+{
+    $data = $this->app->request()->data;
+
+    $email = mb_strtolower(trim((string) $data-> email));
+    $motDePasse = (string) $data->mot_de_passe;
+    $confirmation= (string) $data->confirmation;
+
+    $model = new Authentification(this->db);
+
+    $erreurs = [];
+
+    if ($email === ''){
+        $erreurs['email'] = 'L\'email est obligatoire.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = 'Cet email n\'a pas un format valide.';
+        } elseif ($model->emailExiste($email)) {
+            $erreurs['email'] = 'Un compte existe déjà avec cet email.';
+        
+        }
+    if (mb_strlen($motDePasse) < 8) {
+            $erreurs['mot_de_passe'] = 'Le mot de passe doit faire au moins 8 caractères.';
+        } elseif (strlen($motDePasse) > 72) {
+            // bcrypt ignore ce qui dépasse 72 octets
+            $erreurs['mot_de_passe'] = 'Le mot de passe est trop long (72 maximum).';
+        }
+
+        if ($confirmation !== $motDePasse) {
+            $erreurs['confirmation'] = 'La confirmation ne correspond pas.';
+        }
+
+
+        if ($erreurs !== []) {
+            $this->app->render('Authentification/Inscription', [
+                'erreurs' => $erreurs,
+                'ancien'  => ['email' => $email],        // jamais le mot de passe
+            ]);
+            return;
+        }
+
+        
+        $model->insertUser($email, $motDePasse);
+
+        
+        $this->app->redirect('/connexion');
+    }
 }
-}
+
+    
