@@ -23,9 +23,28 @@
                 <td>{{ ligne.libelle }}</td>
                 <td>{{ ligne.quantite_ml }}</td>
                 <td>{{ ligne.cout_estimatif }}</td>
+                
             </tr>
         {% endfor %}
     </table>
+
+    {% if demande.statut in ['en_attente', 'validee'] %}
+        <form method="POST" action="/demandes/{{ demande.id }}/statut">
+            <label for="statut">Changer le statut :</label>
+
+            <select name="statut" id="statut">
+                {% if demande.statut == 'en_attente' %}
+                    <option value="validee">Validée</option>
+                    <option value="annulee">Annulée</option>
+                {% elseif demande.statut == 'validee' %}
+                    <option value="livree">Livrée</option>
+                    <option value="annulee">Annulée</option>
+                {% endif %}
+            </select>
+
+            <button type="submit">Modifier</button>
+        </form>
+    {% endif %}
 
     <a href="/demandes/create">Retour</a>
 {% endblock %}

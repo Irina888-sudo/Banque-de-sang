@@ -120,4 +120,33 @@ class Demande
             ORDER BY d.date_demande DESC"
         )->fetchAll();
     }
+
+    public function updateStatut(int $id, string $nouveauStatut): bool
+    {
+        $transitions = [
+            'en_attente' => ['validee', 'annulee'],
+            'validee' => ['livree', 'annulee'],
+            'livree' => [],
+            'annulee' => []
+        ];
+
+        $demande = $this->getById($id);
+
+        if (!$demande) {
+            return false;
+        }
+
+        $statutActuel = $demande['statut'];
+
+        if (!in_array($nouveauStatut, $transitions[$statutActuel], true)) {
+            return false;
+        }
+
+        $this->db->runQuery(
+            "UPDATE demandes SET statut = ? WHERE id = ?",
+            [$nouveauStatut, $id]
+        );
+
+        return true;
+    }
 }

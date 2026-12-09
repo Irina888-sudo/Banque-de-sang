@@ -83,4 +83,26 @@ class DemandeController
             'demande' => $demande
         ]);
     }
+
+    public function updateStatut(string $id): void
+    {
+        $data = $this->app->request()->data;
+
+        $demandeModel = new Demande($this->db);
+
+        var_dump($demandeModel->updateStatut(4, 'validee'));
+        exit;
+
+        $success = $demandeModel->updateStatut(
+            (int) $id,
+            $data->statut
+        );
+
+        if (!$success) {
+            $this->app->halt(400, 'Transition de statut invalide.');
+            return;
+        }
+
+        $this->app->redirect('/demandes/' . $id);
+    }
 }

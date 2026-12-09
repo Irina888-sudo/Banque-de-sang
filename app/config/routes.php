@@ -38,6 +38,7 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/demandes/store', [DemandeController::class, 'store']); //enregistrer
         $router->get('/demandes/@id:[0-9]+', [DemandeController::class, 'show']);// total d'une commande
         $router->get('/demandes', [DemandeController::class, 'index']);
+        $router->post('/demandes/@id:[0-9]+/statut', [DemandeController::class, 'updateStatut']);
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);
