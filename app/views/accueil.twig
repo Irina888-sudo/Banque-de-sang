@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ra Iray Aina · Banque de sang</title>
+  <link rel="stylesheet" href="/assets/css/accueil.css">
+</head>
+<body>
+
+  {# Vidéo de fond : fichier public/video/fond.mp4 #}
+  <div class="fond" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="/assets/video/fond.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <header class="entete">
+    {# Logo en haut à gauche : fichier public/img/logo.svg (taille réglée dans le CSS) #}
+    <a class="marque" href="/">
+      <img class="logo" src="/assets/img/logo.png" alt="Ra Iray Aina">
+    </a>
+
+    {# Connexion et inscription en haut à droite #}
+    <nav class="menu" aria-label="Compte">
+      {% if utilisateur is defined and utilisateur %}
+        <a class="btn btn-plein" href="/listeDonneurs">Voir les donneurs</a>
+      {% else %}
+        <a class="btn btn-contour" href="/connexion">Connexion</a>
+        <a class="btn btn-plein" href="/inscription">Inscription</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="accueil">
+    <h1>Un don simple.<br>Une vie sauvée.</h1>
+    <p>Inscrivez-vous comme donneur, suivez vos dons et aidez les hôpitaux à trouver à temps le bon groupe sanguin.</p>
+  </main>
+
+  <footer class="pied">Chaque don compte.</footer>
+
+</body>
+</html>

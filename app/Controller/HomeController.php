@@ -20,21 +20,22 @@ class HomeController
 
     public function index(): void
     {
-        try {
-            $pdo = new \PDO(
-                'sqlite:' . dirname(__DIR__, 2) . '/database/banque_sang.db'
-            );
-
-            echo "Connexion SQLite réussie !";
-
-        } catch (\PDOException $e) {
-            die("Erreur : " . $e->getMessage());
+        
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
         }
+
+       
+        $this->app->render('accueil', [
+            // connectée : tableau id/email/role ; visiteur : null
+            'utilisateur' => $_SESSION['utilisateur'] ?? null,
+        ]);
     }
 
     public function notfound(): void
     {
+      
+        $this->app->response()->status(404);
         $this->app->render('404');
     }
-    
 }
