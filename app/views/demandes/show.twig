@@ -1,0 +1,52 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+    <h1>Détail de la demande</h1>
+    <p>Hôpital : {{ demande.hopital_nom }}</p>
+    <p>Localisation : {{ demande.localisation }}</p>
+    <p>Date : {{ demande.date_demande }}</p>
+    <p>Statut : {{ demande.statut }}</p>
+
+    <p>Total estimé : {{ total }}</p>
+
+    <h2>Groupes sanguins demandés</h2>
+
+    <table>
+        <tr>
+            <th>Groupe</th>
+            <th>Quantité (ml)</th>
+            <th>Coût estimé</th>
+        </tr>
+
+        {% for ligne in lignes %}
+            <tr>
+                <td>{{ ligne.libelle }}</td>
+                <td>{{ ligne.quantite_ml }}</td>
+                <td>{{ ligne.cout_estimatif }}</td>
+                
+            </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/demandes/{{ demande.id }}/edit">Modifier la demande</a>
+
+    {% if demande.statut in ['en_attente', 'validee'] %}
+        <form method="POST" action="/demandes/{{ demande.id }}/statut">
+            <label for="statut">Changer le statut :</label>
+
+            <select name="statut" id="statut">
+                {% if demande.statut == 'en_attente' %}
+                    <option value="validee">Validée</option>
+                    <option value="annulee">Annulée</option>
+                {% elseif demande.statut == 'validee' %}
+                    <option value="livree">Livrée</option>
+                    <option value="annulee">Annulée</option>
+                {% endif %}
+            </select>
+
+            <button type="submit">Modifier</button>
+        </form>
+    {% endif %}
+
+    <a href="/demandes/create">Retour</a>
+{% endblock %}

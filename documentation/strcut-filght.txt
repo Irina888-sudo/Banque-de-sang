@@ -1,0 +1,27 @@
+app/
+├── Controller/
+│   ├── HomeController.php
+│   └── DonController.php
+│
+├── Model/
+│   ├── Post.php
+│   ├── Don.php
+│   ├── Donneur.php
+│   ├── Hopital.php
+│   └── Demande.php
+│
+├── views/
+│   ├── layout.twig
+│   ├── welcome.twig
+│   └── dons/
+│       ├── index.twig
+│       └── show.twig
+│
+├── config/
+├── Middleware/
+└── Utils/
+
+database/
+├── banque_sang.db
+├── schema_sqlite.sql
+└── seed_sqlite.sql

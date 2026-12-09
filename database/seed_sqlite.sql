@@ -1,6 +1,15 @@
+
 -- seed.sql
--- Donnees fictives de demonstration. Executer apres schema.sql.
+-- Données fictives de démonstration.
+-- Exécuter après schema_sqlite.sql.
+
 PRAGMA foreign_keys = ON;
+
+-- Tarifs administratifs fictifs par ml (valeurs de démonstration).
+UPDATE groupes_sanguins SET tarif_unitaire = 10 WHERE libelle = 'O+';
+UPDATE groupes_sanguins SET tarif_unitaire = 12 WHERE libelle = 'A+';
+UPDATE groupes_sanguins SET tarif_unitaire = 11 WHERE libelle = 'B+';
+UPDATE groupes_sanguins SET tarif_unitaire = 15 WHERE libelle = 'AB-';
 
 INSERT INTO donneurs (nom, prenom, date_naissance, groupe_sanguin_id) VALUES
 ('Rakoto', 'Jean', '1998-04-12', (SELECT id FROM groupes_sanguins WHERE libelle = 'O+')),
@@ -19,13 +28,68 @@ INSERT INTO hopitaux (nom, localisation) VALUES
 ('Hopital B', 'Antsirabe'),
 ('Clinique C', 'Toamasina');
 
-INSERT INTO demandes (hopital_id, groupe_sanguin_id, quantite, date_demande, statut) VALUES
-(1, (SELECT id FROM groupes_sanguins WHERE libelle = 'O+'), 2, '2026-12-03', 'en_attente'),
-(2, (SELECT id FROM groupes_sanguins WHERE libelle = 'A+'), 1, '2026-12-04', 'validee'),
-(3, (SELECT id FROM groupes_sanguins WHERE libelle = 'B+'), 2, '2026-12-05', 'refusee');
+-- Demandes (sans groupe sanguin ni quantité).
+INSERT INTO demandes (hopital_id, date_demande, statut) VALUES
+(1, '2026-12-03', 'en_attente'),
+(2, '2026-12-04', 'validee'),
+(3, '2026-12-05', 'annulee');
 
+-- Lignes des demandes.
+-- Le coût unitaire est copié depuis le tarif du groupe.
+-- Le coût estimatif = quantité demandée × coût unitaire.
 
-INSERT INTO utilisateurs (email, mot_de_passe, role) VALUES
-('admin@gmail.com', '$2y$10$3w3S7CmrlaClXgrd7AqhxeNHOKzjhztJeFoMUTwn/TuEtj/8PC7VK', 'admin'),
-('user@gmail.com', '$2y$10$ziBCZzBeBFOqAKuomHi44.5mQIrF76RlknKFEQvuu6BQX/ThXMogm', 'utilisateur');
-('manager@gmail.com', '$2y$10$COURWoybHQ5M.D3GCM2ZsOd2TDcYIIz6ycLlCQ/4Bryu1QeAccyv.', 'gestionnaire');
+INSERT INTO lignes_demande (
+    demande_id, groupe_sanguin_id, quantite_ml,
+    cout_unitaire, cout_estimatif
+)
+SELECT
+    d.id,
+    g.id,
+    450,
+    g.tarif_unitaire,
+    450 * g.tarif_unitaire
+FROM demandes d
+JOIN groupes_sanguins g ON g.libelle = 'O+'
+WHERE d.hopital_id = 1;
+
+INSERT INTO lignes_demande (
+    demande_id, groupe_sanguin_id, quantite_ml,
+    cout_unitaire, cout_estimatif
+)
+SELECT
+    d.id,
+    g.id,
+    300,
+    g.tarif_unitaire,
+    300 * g.tarif_unitaire
+FROM demandes d
+JOIN groupes_sanguins g ON g.libelle = 'A+'
+WHERE d.hopital_id = 1;
+
+INSERT INTO lignes_demande (
+    demande_id, groupe_sanguin_id, quantite_ml,
+    cout_unitaire, cout_estimatif
+)
+SELECT
+    d.id,
+    g.id,
+    450,
+    g.tarif_unitaire,
+    450 * g.tarif_unitaire
+FROM demandes d
+JOIN groupes_sanguins g ON g.libelle = 'A+'
+WHERE d.hopital_id = 2;
+
+INSERT INTO lignes_demande (
+    demande_id, groupe_sanguin_id, quantite_ml,
+    cout_unitaire, cout_estimatif
+)
+SELECT
+    d.id,
+    g.id,
+    450,
+    g.tarif_unitaire,
+    450 * g.tarif_unitaire
+FROM demandes d
+JOIN groupes_sanguins g ON g.libelle = 'B+'
+WHERE d.hopital_id = 3;

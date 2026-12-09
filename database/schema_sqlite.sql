@@ -5,6 +5,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS groupes_sanguins (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     libelle TEXT NOT NULL UNIQUE CHECK (libelle IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')),
+    tarif_unitaire REAL NOT NULL DEFAULT 0 CHECK (tarif_unitaire >= 0),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at TEXT DEFAULT NULL
@@ -58,15 +59,27 @@ CREATE TABLE IF NOT EXISTS hopitaux (
 CREATE TABLE IF NOT EXISTS demandes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     hopital_id INTEGER NOT NULL,
-    groupe_sanguin_id INTEGER NOT NULL,
-    quantite INTEGER NOT NULL CHECK (quantite > 0),
     date_demande TEXT NOT NULL,
     statut TEXT NOT NULL DEFAULT 'en_attente'
-        CHECK (statut IN ('en_attente', 'validee', 'refusee', 'livree')),
+        CHECK (statut IN ('en_attente', 'validee', 'livree', 'annulee')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at TEXT DEFAULT NULL,
-    FOREIGN KEY (hopital_id) REFERENCES hopitaux(id),
+    FOREIGN KEY (hopital_id) REFERENCES hopitaux(id)
+);
+
+CREATE TABLE IF NOT EXISTS lignes_demande (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    demande_id INTEGER NOT NULL,
+    groupe_sanguin_id INTEGER NOT NULL,
+    quantite_ml INTEGER NOT NULL CHECK (quantite_ml > 0),
+    cout_unitaire REAL NOT NULL CHECK (cout_unitaire >= 0),
+    cout_estimatif REAL NOT NULL CHECK (cout_estimatif >= 0),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TEXT DEFAULT NULL,
+
+    FOREIGN KEY (demande_id) REFERENCES demandes(id),
     FOREIGN KEY (groupe_sanguin_id) REFERENCES groupes_sanguins(id)
 );
 
@@ -99,6 +112,14 @@ CREATE TRIGGER IF NOT EXISTS trg_demandes_updated
 AFTER UPDATE ON demandes
 FOR EACH ROW BEGIN
     UPDATE demandes SET updated_at = CURRENT_TIMESTAMP WHERE id = OLD.id;
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_lignes_demande_updated
+AFTER UPDATE ON lignes_demande
+FOR EACH ROW BEGIN
+    UPDATE lignes_demande
+    SET updated_at = CURRENT_TIMESTAMP
+    WHERE id = OLD.id;
 END;
 
 INSERT OR IGNORE INTO groupes_sanguins (libelle) VALUES

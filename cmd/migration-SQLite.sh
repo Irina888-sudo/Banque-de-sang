@@ -7,7 +7,7 @@ sqlite3 database/banque_sang.db < database/schema_sqlite.sql
 
 sqlite3 database/banque_sang.db < database/seed_sqlite.sql
 
-#Vérifie
+#entrer dans la base
 sqlite3 database/banque_sang.db
 
 .tables

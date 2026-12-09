@@ -1,0 +1,13 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+<h1>Détail du don #{{ don.id }}</h1>
+
+<p><strong>Donneur :</strong> {{ don.prenom }} {{ don.nom }}</p>
+<p><strong>Groupe sanguin :</strong> {{ don.groupe_sanguin }}</p>
+<p><strong>Date du don :</strong> {{ don.date_don }}</p>
+<p><strong>Quantité :</strong> {{ don.quantite_ml }} ml</p>
+<p><strong>Statut :</strong> {{ don.statut }}</p>
+
+<a href="/dons">Retour à la liste</a>
+{% endblock %}
