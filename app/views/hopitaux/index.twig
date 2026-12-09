@@ -1,0 +1,45 @@
+
+{% extends 'layout.twig' %}
+
+{% block body %}
+    <h1>Liste des hôpitaux</h1>
+
+    <a href="/hopitaux/create">+ Ajouter un hôpital</a>
+
+    {% if hopitaux is empty %}
+        <p>Aucun hôpital enregistré.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Localisation</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for hopital in hopitaux %}
+                    <tr>
+                        <td>{{ hopital.nom }}</td>
+                        <td>{{ hopital.localisation }}</td>
+                        <td>
+                            <a href="/hopitaux/{{ hopital.id }}/edit">
+                                Modifier
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="/hopitaux/{{ hopital.id }}/delete"
+                            >
+                                <button type="submit">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

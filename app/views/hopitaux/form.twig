@@ -1,0 +1,43 @@
+
+{% extends 'layout.twig' %}
+
+{% block body %}
+    {% set modification = hopital is defined %}
+
+    <h1>
+        {{ modification ? 'Modifier un hôpital' : 'Ajouter un hôpital' }}
+    </h1>
+
+    <form
+        method="POST"
+        action="{{ modification ? '/hopitaux/' ~ hopital.id ~ '/update' : '/hopitaux/store' }}"
+    >
+        <div>
+            <label for="nom">Nom de l'hôpital</label>
+            <input
+                type="text"
+                id="nom"
+                name="nom"
+                value="{{ hopital.nom|default('') }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="localisation">Localisation</label>
+            <input
+                type="text"
+                id="localisation"
+                name="localisation"
+                value="{{ hopital.localisation|default('') }}"
+                required
+            >
+        </div>
+
+        <button type="submit">
+            {{ modification ? 'Enregistrer les modifications' : 'Créer l’hôpital' }}
+        </button>
+
+        <a href="/hopitaux">Retour</a>
+    </form>
+{% endblock %}

@@ -16,6 +16,7 @@ use flight\net\Router;
 
 use App\Controller\DonController;
 use App\Controller\DemandeController;
+use App\Controller\HopitalController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -41,6 +42,15 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/demandes/@id:[0-9]+/statut', [DemandeController::class, 'updateStatut']);
         $router->get('/demandes/@id:[0-9]+/edit', [DemandeController::class, 'edit']);
         $router->post('/demandes/@id:[0-9]+/update', [DemandeController::class, 'update']);
+
+        //HOPITAL
+        $router->get('/hopitaux', [HopitalController::class, 'index']);
+        $router->get('/hopitaux/create', [HopitalController::class, 'create']);
+        $router->post('/hopitaux/store', [HopitalController::class, 'store']);
+
+        $router->get('/hopitaux/@id:[0-9]+/edit', [HopitalController::class, 'edit']);
+        $router->post('/hopitaux/@id:[0-9]+/update', [HopitalController::class, 'update']);
+        $router->post('/hopitaux/@id:[0-9]+/delete', [HopitalController::class, 'delete']);
 
         $router->group('/api', function (Router $router) {
             $router->get('/posts', [PostController::class, 'apiIndex']);
