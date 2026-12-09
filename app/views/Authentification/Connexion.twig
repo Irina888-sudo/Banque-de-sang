@@ -1,0 +1,19 @@
+<h1>Connexion</h1>
+
+<form method="post" action="/connexion">
+    {% if erreurs.connexion is defined %}
+        <p style="color:red">{{ erreurs.connexion }}</p>
+    {% endif %}
+
+    <label>Email
+        <input type="email" name="email" value="{{ ancien.email ?? '' }}">
+    </label>
+
+    {# jamais de value= sur un mot de passe #}
+    <label>Mot de passe
+        <input type="password" name="mot_de_passe">
+    </label>
+
+    <button type="submit">Se connecter</button>
+    <a href="/inscription">Pas de compte ?</a>
+</form>

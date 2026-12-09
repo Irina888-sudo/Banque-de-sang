@@ -44,6 +44,10 @@ $router->group('', function (Router $router) use ($config) {
 
 
         $router->get('/inscription', [InscriptionController::class, 'inscription']);          
-        $router->post('/inscription', [InscriptionController::class, 'enregistrer']);              
-            }
+        $router->post('/inscription', [InscriptionController::class, 'enregistrer']);
+        
+        $router->get('/connexion', [ConnexionController::class, 'connexion']);
+        $router->post('/connexion', [ConnexionController::class, 'authentifier']);
+        
+    }
 }, [SecurityHeadersMiddleware::class]);

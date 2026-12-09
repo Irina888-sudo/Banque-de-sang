@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 use flight\database\SimplePdo;
 use flight\Engine;
+use App\Model\Authentification;  
 
 class InscriptionController
 {
@@ -72,6 +73,49 @@ class InscriptionController
         
         $this->app->redirect('/connexion');
     }
+
+
+    public function connexion(): void
+    {
+        $this->app->render('Authentification/Connexion', [
+            'erreurs' => [],
+            'ancien'  => [],
+        ]);
+    }
+
+    public function authentifier(): void
+{
+    $data = $this->app->request()->data;
+
+    
+    $email = mb_strtolower(trim((string) $data->email));
+    $motDePasse = (string) $data->mot_de_passe;          
+
+    $model = new Authentification($this->db);           
+    $utilisateur = $model->verifyConnexion($email, $motDePasse);   
+
+    if ($utilisateur === null) {
+        $this->app->render('Authentification/Connexion', [
+            'erreurs' => ['connexion' => 'Email ou mot de passe incorrect.'],   // message flou
+            'ancien'  => ['email' => $email],                                   // jamais le mot de passe
+        ]);
+        return;
+    }
+
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    session_regenerate_id(true);                         
+    $_SESSION['utilisateur'] = [
+        'id'    => (int) $utilisateur['id'],
+        'email' => $utilisateur['email'],
+        'role'  => $utilisateur['role'],                 
+    ];
+
+    
+    $this->app->redirect('/');
+}
+
 }
 
     

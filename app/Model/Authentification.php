@@ -40,4 +40,28 @@ class Authentification
 
         return (int) $this->db->lastInsertId();
     }
+
+    
+public function verifyConnexion(string $email, string $motDePasse): ?array
+{
+    $stmt = $this->db->prepare(
+        "SELECT id, email, mot_de_passe, role
+         FROM utilisateurs
+         WHERE email = :email AND deleted_at IS NULL   
+         LIMIT 1"
+    );
+    $stmt->execute(['email' => $email]);
+    $utilisateur = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+    
+    if (!$utilisateur || !password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+        return null;
+    }
+
+    unset($utilisateur['mot_de_passe']);   
+    return $utilisateur;                   
+}
+
+
+    
 }
