@@ -110,16 +110,77 @@ class Demande
         return $result ?: null;
     }
 
-    public function getAll(): array
-    {
-        return $this->db->query(
-            "SELECT d.*, h.nom AS hopital_nom
+
+    public function getAll(
+        string $tri = 'date_demande',
+        string $ordre = 'DESC',
+        string $recherche = '',
+        string $statut = '',
+        string $dateDebut = '',
+        string $dateFin = '',
+        int $groupeId = 0
+    ): array {
+        $colonnesAutorisees = [
+            'id',
+            'date_demande',
+            'statut',
+            'hopital_nom'
+        ];
+
+        if (!in_array($tri, $colonnesAutorisees, true)) {
+            $tri = 'date_demande';
+        }
+
+        $ordre = strtoupper($ordre) === 'ASC' ? 'ASC' : 'DESC';
+
+        $sql = "
+            SELECT DISTINCT d.*, h.nom AS hopital_nom
             FROM demandes d
             JOIN hopitaux h ON h.id = d.hopital_id
+            LEFT JOIN lignes_demande ld
+                ON ld.demande_id = d.id AND ld.deleted_at IS NULL
+            LEFT JOIN groupes_sanguins g
+                ON g.id = ld.groupe_sanguin_id
             WHERE d.deleted_at IS NULL
-            ORDER BY d.date_demande DESC"
-        )->fetchAll();
+        ";
+
+        $params = [];
+
+        if ($recherche !== '') {
+            $sql .= " AND (h.nom LIKE ? OR CAST(d.id AS TEXT) LIKE ?)";
+            $params[] = "%$recherche%";
+            $params[] = "%$recherche%";
+        }
+
+        if ($statut !== '') {
+            $sql .= " AND d.statut = ?";
+            $params[] = $statut;
+        }
+
+        if ($dateDebut !== '') {
+            $sql .= " AND d.date_demande >= ?";
+            $params[] = $dateDebut;
+        }
+
+        if ($dateFin !== '') {
+            $sql .= " AND d.date_demande <= ?";
+            $params[] = $dateFin;
+        }
+
+        if ($groupeId > 0) {
+            $sql .= " AND g.id = ?";
+            $params[] = $groupeId;
+        }
+
+        $colonneSql = $tri === 'hopital_nom'
+            ? 'h.nom'
+            : 'd.' . $tri;
+
+        $sql .= " ORDER BY $colonneSql $ordre";
+
+        return $this->db->runQuery($sql, $params)->fetchAll();
     }
+
 
     public function updateStatut(int $id, string $nouveauStatut): bool
     {

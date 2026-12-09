@@ -75,7 +75,7 @@ Quantite de sang dans un don *(quantite_ml > 0)*
 | Prix unitaire copié dans la ligne (`unit_price`) | [x] | 08/12/2026 | 4110 |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 08/12/2026 | 4110 |
-| Liste et détail d'une commande avec le client et les lignes | [x] | 08/12/202 | 4110 |
+| Liste et détail d'une commande avec le client et les lignes | [x] | 08/12/2026 | 4110 |
 | Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |
 
@@ -95,18 +95,20 @@ Cela permet de conserver l'historique des tarifs, même si ceux-ci changent ult�
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 09/12/2026 | 4110 |
+| Recherche textuelle avec délai de déclenchement | [x] | 09/12/2026 | 4110 |
+| Filtres (statut, date, catégorie) | [x] | 09/12/2026 | 4110 |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 09/12/2026 | 4110 |
+| Message clair quand aucun résultat ne correspond | [x] | 09/12/2026 | 4110 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-…
+le controller prends les criteres depuis un form
+le controller grace a un URL dans le routes.php appel la fonction "getAll"
+la fonction getAll(...) reçoit tout les arguments et renvoie les resutlats (les arguments ne sont pas obligatoires)
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
-
+Test réalisé avec 1 000 demandes et 2 000 lignes de demande. Temps de chargement mesuré via Chrome DevTools (Network) : 15 ms.
 ---
 
 ## Étape 4 : Formulaires complets

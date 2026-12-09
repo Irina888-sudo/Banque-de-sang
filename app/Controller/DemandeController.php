@@ -16,14 +16,43 @@ class DemandeController
 
     public function index(): void
     {
+        $params = $this->app->request()->query;
+
+        $tri = $params->tri ?? 'date_demande';
+        $ordre = $params->ordre ?? 'DESC';
+        $recherche = $params->recherche ?? '';
+        $statut = $params->statut ?? '';
+        $dateDebut = $params->date_debut ?? '';
+        $dateFin = $params->date_fin ?? '';
+        $groupeId = (int) ($params->groupe_id ?? 0);
+
         $demandeModel = new Demande($this->db);
 
-        $demandes = $demandeModel->getAll();
+        $demandes = $demandeModel->getAll(
+            $tri,
+            $ordre,
+            $recherche,
+            $statut,
+            $dateDebut,
+            $dateFin,
+            $groupeId
+        );
 
         $this->app->render('demandes/index', [
-            'demandes' => $demandes
+            'demandes' => $demandes,
+            'filtres' => [
+                'tri' => $tri,
+                'ordre' => $ordre,
+                'recherche' => $recherche,
+                'statut' => $statut,
+                'date_debut' => $dateDebut,
+                'date_fin' => $dateFin,
+                'groupe_id' => $groupeId
+            ],
+            'groupes' => $demandeModel->getGroupes()
         ]);
     }
+
 
     public function create(): void
     {
@@ -126,21 +155,21 @@ class DemandeController
         ]);
     }
 
-public function update(string $id): void
-{
-    $data = $this->app->request()->data;
+    public function update(string $id): void
+    {
+        $data = $this->app->request()->data;
 
-    // var_dump($data->nouvelles_lignes);
-    // exit;
+        // var_dump($data->nouvelles_lignes);
+        // exit;
 
-    $demandeModel = new Demande($this->db);
+        $demandeModel = new Demande($this->db);
 
-    $demandeModel->updateLignes(
-        (int) $id,
-        $data->lignes ?? [],
-        $data->nouvelles_lignes ?? []
-    );
+        $demandeModel->updateLignes(
+            (int) $id,
+            $data->lignes ?? [],
+            $data->nouvelles_lignes ?? []
+        );
 
-    $this->app->redirect('/demandes/' . $id);
-}
+        $this->app->redirect('/demandes/' . $id);
+    }
 }
