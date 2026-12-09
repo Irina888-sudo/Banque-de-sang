@@ -130,4 +130,5 @@ public function supprimer(int $id): bool
     return $stmt->execute(['id' => $id]);
 }
 
+
 }

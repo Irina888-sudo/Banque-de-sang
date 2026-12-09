@@ -14,6 +14,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\DonneurController;
+use App\Controller\InscriptionController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -40,6 +41,9 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/donneurs/@id:[0-9]+/supprimer', [DonneurController::class, 'supprimer']); // supprime le donneur
 
         $router->get('/nimportequoi ', [HomeController::class, 'notfound']); // affiche les détails du donneur
-       
-    }
+
+
+        $router->get('/inscription', [InscriptionController::class, 'inscription']);          
+        $router->post('/inscription', [InscriptionController::class, 'enregistrer']);              
+            }
 }, [SecurityHeadersMiddleware::class]);
