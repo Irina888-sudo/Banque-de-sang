@@ -1,45 +1,34 @@
-
 {% extends 'layout.twig' %}
+{% block title %}Hôpitaux{% endblock %}
 
 {% block body %}
-    <h1>Liste des hôpitaux</h1>
+<div class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Réseau</p>
+      <h1>Liste des <em>hôpitaux</em></h1>
+    </div>
+    <a class="btn" href="/hopitaux/create">Ajouter un hôpital</a>
+  </header>
 
-    <a href="/hopitaux/create">+ Ajouter un hôpital</a>
-
-    {% if hopitaux is empty %}
-        <p>Aucun hôpital enregistré.</p>
-    {% else %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Nom</th>
-                    <th>Localisation</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for hopital in hopitaux %}
-                    <tr>
-                        <td>{{ hopital.nom }}</td>
-                        <td>{{ hopital.localisation }}</td>
-                        <td>
-                            <a href="/hopitaux/{{ hopital.id }}/edit">
-                                Modifier
-                            </a>
-
-                            <form
-                                method="POST"
-                                action="/hopitaux/{{ hopital.id }}/delete"
-                            >
-                                <button type="submit">
-                                    Supprimer
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
+  {% if hopitaux is empty %}
+    <p class="vide">Aucun hôpital enregistré.</p>
+  {% else %}
+  <ul class="cartes">
+    {% for hopital in hopitaux %}
+    <li class="carte">
+      <span class="carte__eyebrow">Hôpital</span>
+      <h2 class="carte__titre">{{ hopital.nom }}</h2>
+      <span class="carte__meta">{{ hopital.localisation }}</span>
+      <div class="carte__actions">
+        <a class="lienbtn" href="/hopitaux/{{ hopital.id }}/edit">Modifier</a>
+        <form method="POST" action="/hopitaux/{{ hopital.id }}/delete">
+          <button class="lienbtn lienbtn--danger" type="submit">Supprimer</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
 {% endblock %}

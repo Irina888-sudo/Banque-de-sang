@@ -1,13 +1,27 @@
-<h1>Supprimer ce donneur ?</h1>
+{% extends 'layout.twig' %}
+{% block title %}Supprimer un donneur{% endblock %}
 
-{# on montre QUI sera supprimé : vient de predelete #}
-<p>Nom : {{ donneur.nom }}</p>
-<p>Prénom : {{ donneur.prenom }}</p>
-<p>Groupe sanguin : {{ donneur.libelle }}</p>
+{% block body %}
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Suppression</p>
+      <h1>Supprimer ce <em>donneur ?</em></h1>
+    </div>
+  </header>
 
-<p><strong>Attention : cette action est définitive.</strong></p>
+  {# on montre QUI sera supprimé : vient de predelete #}
+  <dl class="fiche">
+    <div><dt>Nom</dt><dd>{{ donneur.nom }}</dd></div>
+    <div><dt>Prénom</dt><dd>{{ donneur.prenom }}</dd></div>
+    <div><dt>Groupe sanguin</dt><dd><span class="groupe">{{ donneur.libelle }}</span></dd></div>
+  </dl>
 
-<form method="post" action="/donneurs/{{ donneur.id }}/supprimer">
-    <button type="submit">Oui, supprimer</button>
-    <a href="/listeDonneurs">Annuler</a>
-</form>
+  <p class="alerte" role="alert"><strong>Attention : cette action est définitive.</strong></p>
+
+  <form class="form__actions" method="post" action="/donneurs/{{ donneur.id }}/supprimer">
+    <button class="btn" type="submit">Oui, supprimer</button>
+    <a class="btn btn--ghost" href="/listeDonneurs">Annuler</a>
+  </form>
+</div>
+{% endblock %}

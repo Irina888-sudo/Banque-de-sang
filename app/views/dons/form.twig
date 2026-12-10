@@ -1,41 +1,43 @@
 {% extends 'layout.twig' %}
+{% block title %}{{ don ? 'Modifier le don' : 'Nouveau don' }}{% endblock %}
 
 {% block body %}
-<h1>{{ don ? 'Modifier le don' : 'Nouveau don' }}</h1>
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Dons</p>
+      <h1>{{ don ? 'Modifier le' : 'Nouveau' }} <em>don</em></h1>
+    </div>
+  </header>
 
-<form method="POST"
-      action="{{ don ? '/dons/' ~ don.id ~ '/update' : '/dons/store' }}">
-
-    <label>Donneur</label>
-    <select name="donneur_id" required>
+  <form class="form" method="POST" action="{{ don ? '/dons/' ~ don.id ~ '/update' : '/dons/store' }}">
+    <label class="field field--line"><span>Donneur</span>
+      <select name="donneur_id" required>
         {% for donneur in donneurs %}
-            <option value="{{ donneur.id }}"
-                {% if don and don.donneur_id == donneur.id %}selected{% endif %}>
-                {{ donneur.prenom }} {{ donneur.nom }}
-            </option>
+        <option value="{{ donneur.id }}" {% if don and don.donneur_id == donneur.id %}selected{% endif %}>
+          {{ donneur.prenom }} {{ donneur.nom }}
+        </option>
         {% endfor %}
-    </select>
+      </select></label>
 
-    <label>Date du don</label>
-    <input type="date" name="date_don"
-           value="{{ don ? don.date_don : '' }}" required>
+    <div class="form__grille">
+      <label class="field field--line"><span>Date du don</span>
+        <input type="date" name="date_don" value="{{ don ? don.date_don : '' }}" required></label>
+      <label class="field field--line"><span>Quantité (ml)</span>
+        <input type="number" name="quantite_ml" value="{{ don ? don.quantite_ml : '' }}" min="1" required></label>
+    </div>
 
-    <label>Quantité (ml)</label>
-    <input type="number" name="quantite_ml"
-           value="{{ don ? don.quantite_ml : '' }}" min="1" required>
-
-    <label>Statut</label>
-    <select name="statut" required>
+    <label class="field field--line"><span>Statut</span>
+      <select name="statut" required>
         {% for statut in ['en_attente', 'valide', 'rejete'] %}
-            <option value="{{ statut }}"
-                {% if don and don.statut == statut %}selected{% endif %}>
-                {{ statut }}
-            </option>
+        <option value="{{ statut }}" {% if don and don.statut == statut %}selected{% endif %}>{{ statut|replace({'_': ' '})|capitalize }}</option>
         {% endfor %}
-    </select>
+      </select></label>
 
-    <button type="submit">Enregistrer</button>
-</form>
-
-<a href="/dons">Retour à la liste</a>
+    <div class="form__actions">
+      <button class="btn" type="submit">Enregistrer</button>
+      <a class="btn btn--ghost" href="/dons">Retour à la liste</a>
+    </div>
+  </form>
+</div>
 {% endblock %}

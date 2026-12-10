@@ -1,0 +1,2 @@
+{# Badge de statut : {% import '_macros.twig' as m %}  puis  {{ m.statut(don.statut) }} #}
+{% macro statut(s) %}<span class="badge badge--{{ s }}">{{ s|replace({'_': ' '})|capitalize }}</span>{% endmacro %}

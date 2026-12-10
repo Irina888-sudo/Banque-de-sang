@@ -1,50 +1,51 @@
 {% extends 'layout.twig' %}
+{% block title %}Nouvelle demande{% endblock %}
 
 {% block body %}
-<h1>Nouvelle demande de sang</h1>
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Demandes de sang</p>
+      <h1>Nouvelle <em>demande</em></h1>
+    </div>
+  </header>
 
-<form method="POST" action="/demandes/store">
+  <form class="form" method="POST" action="/demandes/store">
+    <div class="form__grille">
+      <label class="field field--line"><span>Hôpital</span>
+        <select name="hopital_id" required>
+          {% for hopital in hopitaux %}
+          <option value="{{ hopital.id }}">{{ hopital.nom }}</option>
+          {% endfor %}
+        </select></label>
 
-    <label>Hôpital</label>
-    <select name="hopital_id" required>
-        {% for hopital in hopitaux %}
-            <option value="{{ hopital.id }}">
-                {{ hopital.nom }}
-            </option>
-        {% endfor %}
-    </select>
-
-    <label>Date de la demande</label>
-    <input type="date" name="date_demande" required>
-
-    <h2>Lignes de demande</h2>
-
-    <div id="lignes" data-groupes='{{ groupes|json_encode|e("html_attr") }}'>
-        <div class="ligne">
-            <label>Groupe sanguin</label>
-            <select name="lignes[0][groupe_sanguin_id]" required>
-                {% for groupe in groupes %}
-                    <option value="{{ groupe.id }}">
-                        {{ groupe.libelle }}
-                    </option>
-                {% endfor %}
-            </select>
-
-            <label>Quantité (ml)</label>
-            <input type="number" name="lignes[0][quantite_ml]"
-                   min="1" required>
-        </div>
+      <label class="field field--line"><span>Date de la demande</span>
+        <input type="date" name="date_demande" required></label>
     </div>
 
-    <button type="button" id="ajouter-ligne">
-        + Ajouter un groupe sanguin
-    </button>
+    <h2 class="form__titre">Lignes de <em>demande</em></h2>
 
-    <button type="submit">Enregistrer</button>
-</form>
+    <div id="lignes" data-groupes='{{ groupes|json_encode|e("html_attr") }}'>
+      <div class="ligne">
+        <label class="field field--line"><span>Groupe sanguin</span>
+          <select name="lignes[0][groupe_sanguin_id]" required>
+            {% for groupe in groupes %}
+            <option value="{{ groupe.id }}">{{ groupe.libelle }}</option>
+            {% endfor %}
+          </select></label>
 
-<a href="/demandes/create">Retour</a>
+        <label class="field field--line"><span>Quantité (ml)</span>
+          <input type="number" name="lignes[0][quantite_ml]" min="1" required></label>
+      </div>
+    </div>
 
+    <div class="form__actions">
+      <button class="btn btn--ghost" type="button" id="ajouter-ligne">+ Ajouter un groupe sanguin</button>
+      <button class="btn" type="submit">Enregistrer</button>
+    </div>
+  </form>
+
+  <a class="retour" href="/demandes">Retour</a>
+</div>
 <script nonce="{{ csp_nonce }}" src="/assets/js/demande.js"></script>
-
 {% endblock %}

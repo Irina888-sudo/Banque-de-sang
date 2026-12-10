@@ -1,43 +1,28 @@
-
 {% extends 'layout.twig' %}
+{% set modification = hopital is defined %}
+{% block title %}{{ modification ? 'Modifier un hôpital' : 'Ajouter un hôpital' }}{% endblock %}
 
 {% block body %}
-    {% set modification = hopital is defined %}
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Réseau</p>
+      <h1>{{ modification ? 'Modifier un' : 'Ajouter un' }} <em>hôpital</em></h1>
+    </div>
+  </header>
 
-    <h1>
-        {{ modification ? 'Modifier un hôpital' : 'Ajouter un hôpital' }}
-    </h1>
+  <form class="form" method="POST"
+        action="{{ modification ? '/hopitaux/' ~ hopital.id ~ '/update' : '/hopitaux/store' }}">
+    <label class="field field--line" for="nom"><span>Nom de l'hôpital</span>
+      <input type="text" id="nom" name="nom" value="{{ hopital.nom|default('') }}" required></label>
 
-    <form
-        method="POST"
-        action="{{ modification ? '/hopitaux/' ~ hopital.id ~ '/update' : '/hopitaux/store' }}"
-    >
-        <div>
-            <label for="nom">Nom de l'hôpital</label>
-            <input
-                type="text"
-                id="nom"
-                name="nom"
-                value="{{ hopital.nom|default('') }}"
-                required
-            >
-        </div>
+    <label class="field field--line" for="localisation"><span>Localisation</span>
+      <input type="text" id="localisation" name="localisation" value="{{ hopital.localisation|default('') }}" required></label>
 
-        <div>
-            <label for="localisation">Localisation</label>
-            <input
-                type="text"
-                id="localisation"
-                name="localisation"
-                value="{{ hopital.localisation|default('') }}"
-                required
-            >
-        </div>
-
-        <button type="submit">
-            {{ modification ? 'Enregistrer les modifications' : 'Créer l’hôpital' }}
-        </button>
-
-        <a href="/hopitaux">Retour</a>
-    </form>
+    <div class="form__actions">
+      <button class="btn" type="submit">{{ modification ? 'Enregistrer les modifications' : 'Créer l’hôpital' }}</button>
+      <a class="btn btn--ghost" href="/hopitaux">Retour</a>
+    </div>
+  </form>
+</div>
 {% endblock %}

@@ -1,52 +1,54 @@
 {% extends 'layout.twig' %}
+{% import '_macros.twig' as m %}
+{% block title %}Demande n°{{ demande.id }}{% endblock %}
 
 {% block body %}
-    <h1>Détail de la demande</h1>
-    <p>Hôpital : {{ demande.hopital_nom }}</p>
-    <p>Localisation : {{ demande.localisation }}</p>
-    <p>Date : {{ demande.date_demande }}</p>
-    <p>Statut : {{ demande.statut }}</p>
+<div class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Demande n°{{ demande.id }}</p>
+      <h1>Détail de la <em>demande</em></h1>
+    </div>
+    <a class="btn btn--ghost" href="/demandes/{{ demande.id }}/edit">Modifier la demande</a>
+  </header>
 
-    <p>Total estimé : {{ total }}</p>
+  <dl class="fiche">
+    <div><dt>Hôpital</dt><dd>{{ demande.hopital_nom }}</dd></div>
+    <div><dt>Localisation</dt><dd>{{ demande.localisation }}</dd></div>
+    <div><dt>Date</dt><dd>{{ demande.date_demande }}</dd></div>
+    <div><dt>Statut</dt><dd>{{ m.statut(demande.statut) }}</dd></div>
+  </dl>
 
-    <h2>Groupes sanguins demandés</h2>
+  <p class="total"><small>Total estimé</small>{{ total }}</p>
 
-    <table>
-        <tr>
-            <th>Groupe</th>
-            <th>Quantité (ml)</th>
-            <th>Coût estimé</th>
-        </tr>
+  <h2 class="sous-titre">Groupes sanguins demandés</h2>
+  <ul class="cartes">
+    {% for ligne in lignes %}
+    <li class="carte carte--statique">
+      <span class="carte__eyebrow">Groupe demandé</span>
+      <span class="carte__groupe">{{ ligne.libelle }}</span>
+      <h3 class="carte__titre">{{ ligne.quantite_ml }} ml</h3>
+      <span class="carte__meta">Coût estimé : {{ ligne.cout_estimatif }}</span>
+    </li>
+    {% endfor %}
+  </ul>
 
-        {% for ligne in lignes %}
-            <tr>
-                <td>{{ ligne.libelle }}</td>
-                <td>{{ ligne.quantite_ml }}</td>
-                <td>{{ ligne.cout_estimatif }}</td>
-                
-            </tr>
-        {% endfor %}
-    </table>
+  {% if demande.statut in ['en_attente', 'validee'] %}
+  <form class="filtres" method="POST" action="/demandes/{{ demande.id }}/statut">
+    <label class="field field--line" for="statut"><span>Changer le statut</span>
+      <select name="statut" id="statut">
+        {% if demande.statut == 'en_attente' %}
+          <option value="validee">Validée</option>
+          <option value="annulee">Annulée</option>
+        {% elseif demande.statut == 'validee' %}
+          <option value="livree">Livrée</option>
+          <option value="annulee">Annulée</option>
+        {% endif %}
+      </select></label>
+    <div class="form__actions"><button class="btn btn--sm" type="submit">Modifier</button></div>
+  </form>
+  {% endif %}
 
-    <a href="/demandes/{{ demande.id }}/edit">Modifier la demande</a>
-
-    {% if demande.statut in ['en_attente', 'validee'] %}
-        <form method="POST" action="/demandes/{{ demande.id }}/statut">
-            <label for="statut">Changer le statut :</label>
-
-            <select name="statut" id="statut">
-                {% if demande.statut == 'en_attente' %}
-                    <option value="validee">Validée</option>
-                    <option value="annulee">Annulée</option>
-                {% elseif demande.statut == 'validee' %}
-                    <option value="livree">Livrée</option>
-                    <option value="annulee">Annulée</option>
-                {% endif %}
-            </select>
-
-            <button type="submit">Modifier</button>
-        </form>
-    {% endif %}
-
-    <a href="/demandes/create">Retour</a>
+  <a class="retour" href="/demandes">Retour aux demandes</a>
+</div>
 {% endblock %}

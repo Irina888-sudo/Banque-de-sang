@@ -1,38 +1,36 @@
-
 {% extends 'layout.twig' %}
+{% import '_macros.twig' as m %}
+{% block title %}Dons{% endblock %}
 
 {% block body %}
-<h1>Liste des dons</h1>
+<div class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Dons</p>
+      <h1>Liste des <em>dons</em></h1>
+    </div>
+    <a class="btn" href="/dons/create">Nouveau don</a>
+  </header>
 
-<table>
-    <thead>
-        <tr>
-            <th>Donneur</th>
-            <th>Groupe sanguin</th>
-            <th>Quantité (ml)</th>
-            <th>Date</th>
-            <th>Statut</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for don in dons %}
-            <tr>
-                <td>{{ don.prenom }} {{ don.nom }}</td>
-                <td>{{ don.groupe_sanguin }}</td>
-                <td>{{ don.quantite_ml }}</td>
-                <td>{{ don.date_don }}</td>
-                <td>{{ don.statut }}</td>
-                <td><a href="/dons/{{ don.id }}/edit">Modifier</a></td>
-                <td><a href="/dons/{{ don.id }}">Détails</a></td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">Aucun don enregistré.</td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-<a href="/dons/create">Nouveau don</a>
+  {% if dons is empty %}
+    <p class="vide">Aucun don enregistré.</p>
+  {% else %}
+  <ul class="cartes">
+    {% for don in dons %}
+    <li class="carte">
+      <span class="carte__eyebrow">{{ don.date_don }}</span>
+      <span class="carte__groupe">{{ don.groupe_sanguin }}</span>
+      <h2 class="carte__titre"><a class="carte__lien" href="/dons/{{ don.id }}">{{ don.prenom }} {{ don.nom }}</a></h2>
+      <span class="carte__meta">{{ don.quantite_ml }} ml</span>
+      <span class="carte__fleche" aria-hidden="true">→</span>
+      <div class="carte__badge">{{ m.statut(don.statut) }}</div>
+      <div class="carte__actions">
+        <a class="lienbtn" href="/dons/{{ don.id }}">Détails</a>
+        <a class="lienbtn" href="/dons/{{ don.id }}/edit">Modifier</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
 {% endblock %}

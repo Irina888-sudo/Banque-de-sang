@@ -1,13 +1,25 @@
 {% extends 'layout.twig' %}
+{% import '_macros.twig' as m %}
+{% block title %}Don n°{{ don.id }}{% endblock %}
 
 {% block body %}
-<h1>Détail du don #{{ don.id }}</h1>
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Don n°{{ don.id }}</p>
+      <h1>Détail du <em>don</em></h1>
+    </div>
+    <a class="btn btn--ghost" href="/dons/{{ don.id }}/edit">Modifier</a>
+  </header>
 
-<p><strong>Donneur :</strong> {{ don.prenom }} {{ don.nom }}</p>
-<p><strong>Groupe sanguin :</strong> {{ don.groupe_sanguin }}</p>
-<p><strong>Date du don :</strong> {{ don.date_don }}</p>
-<p><strong>Quantité :</strong> {{ don.quantite_ml }} ml</p>
-<p><strong>Statut :</strong> {{ don.statut }}</p>
+  <dl class="fiche">
+    <div><dt>Donneur</dt><dd>{{ don.prenom }} {{ don.nom }}</dd></div>
+    <div><dt>Groupe sanguin</dt><dd><span class="groupe">{{ don.groupe_sanguin }}</span></dd></div>
+    <div><dt>Date du don</dt><dd>{{ don.date_don }}</dd></div>
+    <div><dt>Quantité</dt><dd>{{ don.quantite_ml }} ml</dd></div>
+    <div><dt>Statut</dt><dd>{{ m.statut(don.statut) }}</dd></div>
+  </dl>
 
-<a href="/dons">Retour à la liste</a>
+  <a class="retour" href="/dons">Retour à la liste</a>
+</div>
 {% endblock %}

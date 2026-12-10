@@ -1,62 +1,46 @@
-<h1>Liste des donneurs</h1>
+{% extends 'layout.twig' %}
+{% block title %}Donneurs{% endblock %}
 
-<p><a href="/donneurs/creer">+ Nouveau donneur</a></p>
+{% block body %}
+<div class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Donneurs</p>
+      <h1>Liste des <em>donneurs</em></h1>
+    </div>
+    <a class="btn" href="/donneurs/creer">Nouveau donneur</a>
+  </header>
 
-<table border="1">
-    <tr>
-        <th>Nom</th>
-        <th>Prénom</th>
-        <th>Groupe</th>
-        <th>Actions</th>
-    </tr>
+  {% if donneurs is empty %}
+    <p class="vide">Aucun donneur pour l'instant. Ajoutez le premier !</p>
+  {% else %}
+  <ul class="cartes">
     {% for d in donneurs %}
-    <tr>
-        <td>{{ d.nom }}</td>
-        <td>{{ d.prenom }}</td>
-        <td>{{ d.libelle }}</td>
-        <td>
-            <a href="/donneurs/{{ d.id }}">Voir détails</a>
-            <a href="/donneurs/{{ d.id }}/modifier">Modifier</a>
-            <a href="/donneurs/{{ d.id }}/supprimer">Supprimer</a>
-        </td>
-    </tr>
+    <li class="carte">
+      <span class="carte__eyebrow">Donneur</span>
+      <span class="carte__groupe">{{ d.libelle }}</span>
+      <h2 class="carte__titre"><a class="carte__lien" href="/donneurs/{{ d.id }}">{{ d.nom }}<br>{{ d.prenom }}</a></h2>
+      <span class="carte__fleche" aria-hidden="true">→</span>
+      <div class="carte__actions">
+        <a class="lienbtn" href="/donneurs/{{ d.id }}">Détails</a>
+        <a class="lienbtn" href="/donneurs/{{ d.id }}/modifier">Modifier</a>
+        <a class="lienbtn lienbtn--danger" href="/donneurs/{{ d.id }}/supprimer">Supprimer</a>
+      </div>
+    </li>
     {% endfor %}
-</table>
+  </ul>
+  {% endif %}
 
-
-<!-- PAGINATION -->
-
-<div class="pagination">
-
-    {# Bouton précédent #}
-    {% if page > 1 %}
-        <a href="/listeDonneurs?page={{ page - 1 }}">
-            ← Précédent
-        </a>
-    {% endif %}
-
-    {# Numéros des pages #}
+  {# PAGINATION #}
+  <nav class="pagination" aria-label="Pagination">
+    {% if page > 1 %}<a href="/listeDonneurs?page={{ page - 1 }}">← Précédent</a>{% endif %}
     {% if totalPages > 0 %}
-        {% for i in 1..totalPages %}
-
-            {% if i == page %}
-                <strong>{{ i }}</strong>
-            {% else %}
-                <a href="/listeDonneurs?page={{ i }}">
-                    {{ i }}
-                </a>
-            {% endif %}
-
-        {% endfor %}
+      {% for i in 1..totalPages %}
+        {% if i == page %}<strong aria-current="page">{{ i }}</strong>
+        {% else %}<a href="/listeDonneurs?page={{ i }}">{{ i }}</a>{% endif %}
+      {% endfor %}
     {% endif %}
-
-    {# Bouton suivant #}
-    {% if page < totalPages %}
-        <a href="/listeDonneurs?page={{ page + 1 }}">
-            Suivant →
-        </a>
-    {% endif %}
-
+    {% if page < totalPages %}<a href="/listeDonneurs?page={{ page + 1 }}">Suivant →</a>{% endif %}
+  </nav>
 </div>
-
-
+{% endblock %}

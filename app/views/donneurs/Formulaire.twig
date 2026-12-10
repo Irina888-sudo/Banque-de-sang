@@ -1,52 +1,71 @@
+{% extends 'layout.twig' %}
 {% set edition = donneur is defined and donneur %}
 {# v = valeurs à afficher : ancien (tapé) sinon donneur (base) sinon vide #}
 {% set v = ancien is defined ? ancien : (edition ? donneur : {}) %}
+{% block title %}{{ edition ? 'Modifier le donneur' : 'Nouveau donneur' }}{% endblock %}
 
-<h1>{{ edition ? 'Modifier le donneur' : 'Nouveau donneur' }}</h1>
+{% block body %}
+<div class="page page--etroit">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Donneurs</p>
+      <h1>{{ edition ? 'Modifier le' : 'Nouveau' }} <em>donneur</em></h1>
+    </div>
+  </header>
 
-<form method="post"
-      action="{{ edition ? '/donneurs/' ~ donneur.id ~ '/modifier' : '/donneurs/creer' }}">
+  <form class="form" method="post" novalidate
+        action="{{ edition ? '/donneurs/' ~ donneur.id ~ '/modifier' : '/donneurs/creer' }}">
 
-    <label>Nom
-        <input type="text" name="nom" value="{{ v.nom ?? '' }}">
-    </label>
-    {% if erreurs.nom is defined %}<p style="color:red">{{ erreurs.nom }}</p>{% endif %}
+    <div class="form__grille">
+      <div>
+        <label class="field field--line"><span>Nom</span>
+          <input type="text" name="nom" value="{{ v.nom ?? '' }}"></label>
+        {% if erreurs.nom is defined %}<p class="err" role="alert">{{ erreurs.nom }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="field field--line"><span>Prénom</span>
+          <input type="text" name="prenom" value="{{ v.prenom ?? '' }}"></label>
+        {% if erreurs.prenom is defined %}<p class="err" role="alert">{{ erreurs.prenom }}</p>{% endif %}
+      </div>
+    </div>
 
-    <label>Prénom
-        <input type="text" name="prenom" value="{{ v.prenom ?? '' }}">
-    </label>
-    {% if erreurs.prenom is defined %}<p style="color:red">{{ erreurs.prenom }}</p>{% endif %}
-
-    <label>Date de naissance
-        <input type="date" name="date_naissance" value="{{ v.date_naissance ?? '' }}">
-    </label>
-    {% if erreurs.date_naissance is defined %}<p style="color:red">{{ erreurs.date_naissance }}</p>{% endif %}
-
-    <label>Groupe sanguin
-        <select name="groupe_sanguin_id">
+    <div class="form__grille">
+      <div>
+        <label class="field field--line"><span>Date de naissance</span>
+          <input type="date" name="date_naissance" value="{{ v.date_naissance ?? '' }}"></label>
+        {% if erreurs.date_naissance is defined %}<p class="err" role="alert">{{ erreurs.date_naissance }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="field field--line"><span>Groupe sanguin</span>
+          <select name="groupe_sanguin_id">
             {% for g in groupes %}
-            <option value="{{ g.id }}"
-                {% if v.groupe_sanguin_id is defined and g.id == v.groupe_sanguin_id %}selected{% endif %}>
-                {{ g.libelle }}
-            </option>
+            <option value="{{ g.id }}" {% if v.groupe_sanguin_id is defined and g.id == v.groupe_sanguin_id %}selected{% endif %}>{{ g.libelle }}</option>
             {% endfor %}
-        </select>
-    </label>
-    {% if erreurs.groupe_sanguin_id is defined %}<p style="color:red">{{ erreurs.groupe_sanguin_id }}</p>{% endif %}
+          </select></label>
+        {% if erreurs.groupe_sanguin_id is defined %}<p class="err" role="alert">{{ erreurs.groupe_sanguin_id }}</p>{% endif %}
+      </div>
+    </div>
 
     {% if not edition %}
-    <h2>Son don </h2>
-    <label>Date du don <input type="date" name="date_don" value="{{ v.date_don ?? '' }}"></label>
-    <label>Quantité (ml) <input type="number" name="quantite_ml" value="{{ v.quantite_ml ?? '' }}"></label>
-    <label>Statut
+    <h2 class="form__titre">Son premier <em>don</em></h2>
+    <div class="form__grille">
+      <label class="field field--line"><span>Date du don</span>
+        <input type="date" name="date_don" value="{{ v.date_don ?? '' }}"></label>
+      <label class="field field--line"><span>Quantité (ml)</span>
+        <input type="number" name="quantite_ml" value="{{ v.quantite_ml ?? '' }}"></label>
+      <label class="field field--line"><span>Statut</span>
         <select name="statut">
-            <option value="en_attente">en_attente</option>
-            <option value="valide">valide</option>
-            <option value="rejete">rejete</option>
-        </select>
-    </label>
+          <option value="en_attente">En attente</option>
+          <option value="valide">Validé</option>
+          <option value="rejete">Rejeté</option>
+        </select></label>
+    </div>
     {% endif %}
 
-    <button type="submit">Enregistrer</button>
-    <a href="/listeDonneurs">Annuler</a>
-</form>
+    <div class="form__actions">
+      <button class="btn" type="submit">Enregistrer</button>
+      <a class="btn btn--ghost" href="/listeDonneurs">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

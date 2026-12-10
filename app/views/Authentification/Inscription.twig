@@ -1,23 +1,40 @@
-<h1>Inscription</h1>
+{% extends 'layout.twig' %}
+{% block title %}Inscription{% endblock %}
+{% block bodyclass %}app pg-auth{% endblock %}
+{% block navclass %}{% endblock %}
+{% block footer %}{% endblock %}
 
-<form method="post" action="/inscription">
+{% block body %}
+<div class="auth">
+  <aside class="auth__art" aria-hidden="true">
+    <svg viewBox="0 0 800 900" preserveAspectRatio="none"><path pathLength="1" d="M-20 560 L260 560 L330 440 L400 680 L470 560 L820 560"/></svg>
+    <p class="auth__mot"><span>Rà</span><span>1ray</span><span>Aina</span></p>
+  </aside>
+  <div class="auth__form">
+    <p class="eyebrow">Rejoindre le réseau</p>
+    <h1>Donnez une fois.<br><em>Vivez deux fois.</em></h1>
 
-    <label>Email
-        <input type="email" name="email" value="{{ ancien.email ?? '' }}">
-    </label>
-    {% if erreurs.email is defined %}<p style="color:red">{{ erreurs.email }}</p>{% endif %}
+    <form class="form" method="post" action="/inscription" novalidate>
+      <label class="field field--line"><span>Email</span>
+        <input type="email" name="email" value="{{ ancien.email ?? '' }}" autocomplete="email" required>
+      </label>
+      {% if erreurs.email is defined %}<p class="err" role="alert">{{ erreurs.email }}</p>{% endif %}
 
-    
-    <label>Mot de passe
-        <input type="password" name="mot_de_passe">
-    </label>
-    {% if erreurs.mot_de_passe is defined %}<p style="color:red">{{ erreurs.mot_de_passe }}</p>{% endif %}
+      <label class="field field--line"><span>Mot de passe</span>
+        <input type="password" name="mot_de_passe" autocomplete="new-password" required>
+      </label>
+      {% if erreurs.mot_de_passe is defined %}<p class="err" role="alert">{{ erreurs.mot_de_passe }}</p>{% endif %}
 
-    <label>Confirmer le mot de passe
-        <input type="password" name="confirmation">
-    </label>
-    {% if erreurs.confirmation is defined %}<p style="color:red">{{ erreurs.confirmation }}</p>{% endif %}
+      <label class="field field--line"><span>Confirmer le mot de passe</span>
+        <input type="password" name="confirmation" autocomplete="new-password" required>
+      </label>
+      {% if erreurs.confirmation is defined %}<p class="err" role="alert">{{ erreurs.confirmation }}</p>{% endif %}
 
-    <button type="submit">S'inscrire</button>
-    <a href="/connexion">Déjà un compte ?</a>
-</form>
+      <div class="form__actions">
+        <button class="btn" type="submit">S'inscrire</button>
+        <a class="auth__alt lien" href="/connexion">Déjà un compte ?</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

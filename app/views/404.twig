@@ -1,9 +1,16 @@
-<h1>Oups, on ne trouve pas cette page 🩸</h1>
+{% extends 'layout.twig' %}
+{% block title %}Page introuvable{% endblock %}
+{% block footer %}{% endblock %}
 
-<p>Pas de panique : ce chemin n'existe pas, ou plus.</p>
-<p>Peut-être une faute de frappe dans l'adresse ? Ça arrive à tout le monde.</p>
-
-<p>
-    <a href="/">Retour à l'accueil</a> |
-    <a href="/listeDonneurs">Voir les donneurs</a>
-</p>
+{% block body %}
+<div class="p404">
+  <p class="eyebrow">Erreur 404</p>
+  <p class="p404__num" aria-hidden="true">404</p>
+  <h1 class="h-lg">Oups, on ne trouve pas<br>cette <em>page.</em></h1>
+  <p>Pas de panique : ce chemin n'existe pas, ou plus. Peut-être une faute de frappe dans l'adresse ? Ça arrive à tout le monde.</p>
+  <div class="final__actions">
+    <a class="btn" href="/">Retour à l'accueil</a>
+    <a class="btn btn--ghost" href="/listeDonneurs">Voir les donneurs</a>
+  </div>
+</div>
+{% endblock %}

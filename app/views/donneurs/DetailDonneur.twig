@@ -1,31 +1,42 @@
-<h1>Détail du donneur</h1>
+{% extends 'layout.twig' %}
+{% import '_macros.twig' as m %}
+{% block title %}Détail du donneur{% endblock %}
 
-{# infos d'UN donneur : vient de getById #}
-<p>Nom : {{ donneur.nom }}</p>
-<p>Prénom : {{ donneur.prenom }}</p>
-<p>Date de naissance : {{ donneur.date_naissance }}</p>
-<p>Groupe sanguin : {{ donneur.libelle }}</p>
+{% block body %}
+<div class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Donneur</p>
+      <h1>{{ donneur.prenom }} <em>{{ donneur.nom }}</em></h1>
+    </div>
+    <a class="btn btn--ghost" href="/donneurs/{{ donneur.id }}/modifier">Modifier</a>
+  </header>
 
-<h2>Ses dons</h2>
+  {# infos d'UN donneur : vient de getById #}
+  <dl class="fiche">
+    <div><dt>Nom</dt><dd>{{ donneur.nom }}</dd></div>
+    <div><dt>Prénom</dt><dd>{{ donneur.prenom }}</dd></div>
+    <div><dt>Date de naissance</dt><dd>{{ donneur.date_naissance }}</dd></div>
+    <div><dt>Groupe sanguin</dt><dd><span class="groupe">{{ donneur.libelle }}</span></dd></div>
+  </dl>
 
-{# dons : vient de getDons #}
-{% if dons|length > 0 %}
-<table border="1">
-    <tr>
-        <th>Date</th>
-        <th>Quantité (ml)</th>
-        <th>Statut</th>
-    </tr>
+  <h2 class="sous-titre">Ses dons</h2>
+
+  {# dons : vient de getDons #}
+  {% if dons|length > 0 %}
+  <ul class="cartes">
     {% for don in dons %}
-    <tr>
-        <td>{{ don.date_don }}</td>
-        <td>{{ don.quantite_ml }}</td>
-        <td>{{ don.statut }}</td>
-    </tr>
+    <li class="carte carte--statique">
+      <span class="carte__eyebrow">{{ don.date_don }}</span>
+      <span class="carte__groupe">{{ don.quantite_ml }}<small> ml</small></span>
+      <div class="carte__badge">{{ m.statut(don.statut) }}</div>
+    </li>
     {% endfor %}
-</table>
-{% else %}
-<p>Aucun don pour ce donneur.</p>
-{% endif %}
+  </ul>
+  {% else %}
+    <p class="vide">Aucun don pour ce donneur.</p>
+  {% endif %}
 
-<a href="/listeDonneurs">Retour à la liste</a>
+  <a class="retour" href="/listeDonneurs">Retour à la liste</a>
+</div>
+{% endblock %}

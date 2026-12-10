@@ -1,43 +1,195 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ra Iray Aina · Banque de sang</title>
-  <link rel="stylesheet" href="/assets/css/accueil.css">
-</head>
-<body>
+{% extends 'layout.twig' %}
+{% block title %}Un don simple, une vie sauvée{% endblock %}
+{% block bodyclass %}app accueil{% endblock %}
 
-  {# Vidéo de fond : fichier public/video/fond.mp4 #}
-  <div class="fond" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto">
-      <source src="/assets/video/fond.mp4" type="video/mp4">
-    </video>
+{% block nav %}
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#hero" aria-label="Rà 1ray Aina — accueil">
+    <img src="/assets/img/logo.png" alt="Rà 1ray Aina" height="34" data-logo>
+    <span class="nav__wordmark" hidden>RÀ 1RAY AINA</span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Principal">
+    <a href="#manifeste" data-spy>Mission</a>
+    <a href="#impact" data-spy>Impact</a>
+    <a href="#besoins" data-spy>Besoins</a>
+    <a href="#reseau" data-spy>Réseau</a>
+    <a href="#science" data-spy>Science</a>
+  </nav>
+  <div class="nav__compte">
+    {% if utilisateur is defined and utilisateur %}
+      <a class="btn btn--sm" href="/listeDonneurs">Voir les donneurs</a>
+    {% else %}
+      <a class="btn btn--sm btn--ghost" href="/connexion">Connexion</a>
+      <a class="btn btn--sm" href="/inscription">Inscription</a>
+    {% endif %}
   </div>
+  <button class="nav__burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+{% endblock %}
 
-  <header class="entete">
-    {# Logo en haut à gauche : fichier public/img/logo.svg (taille réglée dans le CSS) #}
-    <a class="marque" href="/">
-      <img class="logo" src="/assets/img/logo.png" alt="Ra Iray Aina">
-    </a>
+{% block body %}
+{# Données pour le JS (graphique + besoins). Envoyées par le contrôleur : voir la variable "donnees". #}
+<div id="donnees" hidden data-json="{{ (donnees ?? {})|json_encode|e('html_attr') }}"></div>
 
-    {# Connexion et inscription en haut à droite #}
-    <nav class="menu" aria-label="Compte">
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="/assets/video/fond.mp4" type="video/mp4">
+  </video>
+  <svg class="hero__line" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <path id="heroPath" d="M-20 560 L520 560 L640 440 L760 680 L880 560 L1620 560" />
+  </svg>
+  <p class="eyebrow hero__eyebrow">Madagascar · Initiative nationale du sang</p>
+  <h1 class="hero__title" aria-label="Rà 1ray Aina">
+    <span class="line"><span class="split">Rà</span></span>
+    <span class="line"><span class="split">1ray</span></span>
+    <span class="line"><span class="split">Aina</span></span>
+  </h1>
+  <div class="hero__bottom">
+    <p class="hero__slogan">Un don simple, <em>une vie sauvée.</em></p>
+    <div class="hero__actions">
       {% if utilisateur is defined and utilisateur %}
-        <a class="btn btn-plein" href="/listeDonneurs">Voir les donneurs</a>
+        <a class="btn" href="/listeDonneurs">Voir les donneurs</a>
       {% else %}
-        <a class="btn btn-contour" href="/connexion">Connexion</a>
-        <a class="btn btn-plein" href="/inscription">Inscription</a>
+        <a class="btn" href="/inscription">Devenir donneur</a>
+        <a class="btn btn--ghost" href="/connexion">Connexion</a>
       {% endif %}
-    </nav>
-  </header>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span>Défiler</span><i></i></div>
+</section>
 
-  <main class="accueil">
-    <h1>Un don simple.<br>Une vie sauvée.</h1>
-    <p>Inscrivez-vous comme donneur, suivez vos dons et aidez les hôpitaux à trouver à temps le bon groupe sanguin.</p>
-  </main>
+<!-- ============ MANIFESTE ============ -->
+<section class="manifesto light" id="manifeste">
+  <p class="eyebrow">01 — Manifeste</p>
+  <h2 class="manifesto__text" data-reveal-words>
+    Une poche de sang. Trois vies. Rien ne remplace le sang humain : seul un autre être humain peut le donner.
+  </h2>
+  <div class="manifesto__cols">
+    <p>Quand une mère saigne après l'accouchement, quand un enfant très anémié arrive au dispensaire, quand un accident remplit les urgences, le temps se compte en heures. Les étagères sont pleines, ou elles ne le sont pas.</p>
+    <p>Rà 1ray Aina existe pour combler cet écart : relier les donneurs volontaires aux hôpitaux qui en ont besoin, et rendre la solidarité visible et organisée.</p>
+    <p class="manifesto__sign">Rà <span>1ray</span> Aina<br><small>Un sang, une vie.</small></p>
+  </div>
+</section>
 
-  <footer class="pied">Chaque don compte.</footer>
+<!-- ============ IMPACT ============ -->
+<section class="impact dark" id="impact">
+  <div class="impact__head">
+    <p class="eyebrow">02 — Impact</p>
+    <h2 class="h-xl">Des chiffres qui<br>deviennent des <em>personnes.</em></h2>
+  </div>
+  <ul class="impact__grid" id="impactGrid">
+    <li class="stat"><div class="stat__num" data-count="{{ stats.donneurs ?? 0 }}">{{ stats.donneurs ?? 0 }}</div><div class="stat__label">Donneurs inscrits</div></li>
+    <li class="stat"><div class="stat__num" data-count="{{ stats.dons ?? 0 }}">{{ stats.dons ?? 0 }}</div><div class="stat__label">Dons enregistrés</div></li>
+    <li class="stat"><div class="stat__num" data-count="{{ stats.hopitaux ?? 0 }}">{{ stats.hopitaux ?? 0 }}</div><div class="stat__label">Hôpitaux du réseau</div></li>
+    <li class="stat"><div class="stat__num" data-count="{{ stats.demandes ?? 0 }}">{{ stats.demandes ?? 0 }}</div><div class="stat__label">Demandes de sang</div></li>
+  </ul>
+  <figure class="impact__chart" id="impactFigure" hidden>
+    <figcaption class="eyebrow">Dons par mois</figcaption>
+    <svg id="impactChart" viewBox="0 0 1000 260" role="img" aria-label="Graphique des dons par mois"></svg>
+  </figure>
+</section>
 
-</body>
-</html>
+<!-- ============ BESOINS ============ -->
+<section class="needs light" id="besoins">
+  <div class="needs__intro">
+    <p class="eyebrow">03 — Centre d'urgence</p>
+    <h2 class="h-xl">Qui a besoin<br>de <em>quoi</em>, aujourd'hui.</h2>
+    <p class="notice notice--dark">Calculé avec les dons validés et les demandes en cours.</p>
+    <div class="needs__controls">
+      <label class="field"><span>Groupe sanguin</span>
+        <select id="filtreGroupe"><option value="all">Tous les groupes</option></select></label>
+      <fieldset class="seg" aria-label="Niveau d'urgence">
+        <legend class="sr">Urgence</legend>
+        <button type="button" class="is-on" data-urg="all">Tous</button>
+        <button type="button" data-urg="critical">Critique</button>
+        <button type="button" data-urg="low">Bas</button>
+        <button type="button" data-urg="ok">Stable</button>
+      </fieldset>
+    </div>
+  </div>
+  <ul class="needs__list" id="needsList" aria-live="polite"></ul>
+</section>
+
+<!-- ============ RÉSEAU ============ -->
+<section class="dark reseau" id="reseau">
+  <p class="eyebrow">04 — Le réseau</p>
+  <h2 class="h-lg">Une île,<br><em>un</em> réseau.</h2>
+  {% if hopitaux is defined and hopitaux|length > 0 %}
+  <ul class="reseau__grid">
+    {% for h in hopitaux|slice(0, 12) %}
+    <li class="reseau__item" data-reveal><small>Hôpital</small><b>{{ h.nom }}</b><span>{{ h.localisation }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="final__actions"><a class="btn btn--ghost" href="/hopitaux">Tous les hôpitaux</a></p>
+  {% else %}
+  <p class="vide">Aucun hôpital enregistré pour l'instant.</p>
+  {% endif %}
+</section>
+
+<!-- ============ SCIENCE ============ -->
+<section class="science dark" id="science">
+  <p class="eyebrow">05 — La science, simplement</p>
+  <h2 class="h-xl">Qui peut donner<br>à <em>qui.</em></h2>
+  <div class="science__grid">
+    <div class="compat">
+      <p class="muted">Choisissez un groupe de donneur pour voir qui peut recevoir ses globules rouges.</p>
+      <div class="compat__picker" id="compatPicker" role="group" aria-label="Groupe du donneur"></div>
+      <svg id="compatViz" viewBox="0 0 600 360" role="img" aria-label="Schéma de compatibilité"></svg>
+      <p class="compat__text" id="compatText" aria-live="polite"></p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><div><h3>Inscription</h3><p>Un court formulaire et une pièce d'identité.</p></div></li>
+      <li><div><h3>Examen de santé</h3><p>Pouls, tension, hémoglobine : quelques minutes.</p></div></li>
+      <li><div><h3>Don</h3><p>Environ 8 à 10 minutes pour un don de sang total.</p></div></li>
+      <li><div><h3>Repos et collation</h3><p>Un moment de repos, à boire, à manger. Et c'est fini.</p></div></li>
+    </ol>
+  </div>
+  <div class="components" id="components">
+    <div class="comp" data-reveal><div class="comp__pct">01</div><h3>Globules rouges</h3><p>Transportent l'oxygène. Chirurgie, traumatismes, anémie.</p></div>
+    <div class="comp" data-reveal><div class="comp__pct">02</div><h3>Plasma</h3><p>La partie liquide. Brûlures et troubles de la coagulation.</p></div>
+    <div class="comp" data-reveal><div class="comp__pct">03</div><h3>Plaquettes</h3><p>Aident le sang à coaguler. Utiles en cancérologie.</p></div>
+    <div class="comp" data-reveal><div class="comp__pct">1→3</div><h3>Un seul don</h3><p>Peut être séparé en plusieurs composants.</p></div>
+  </div>
+</section>
+
+<!-- ============ APPEL FINAL ============ -->
+<section class="final" id="don">
+  <svg class="final__line" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true"><path id="finalPath" d="M-20 300 L700 300 L800 210 L900 390 L1000 300 L1620 300"/></svg>
+  <p class="eyebrow">06 — À vous de jouer</p>
+  <h2 class="final__title"><span class="split">Donnez</span> <span class="split">une fois.</span><br><em class="split">Vivez</em> <em class="split">deux fois.</em></h2>
+  <p class="final__sub">Inscrivez-vous. Quand un besoin correspond à votre groupe, on vous le propose, sans jamais vous y obliger.</p>
+  <div class="final__actions">
+    {% if utilisateur is defined and utilisateur %}
+      <a class="btn btn--lg" href="/dons/create">Enregistrer un don</a>
+    {% else %}
+      <a class="btn btn--lg" href="/inscription">Devenir donneur</a>
+      <a class="btn btn--lg btn--ghost" href="/connexion">Connexion</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer dark">
+  <div class="footer__top">
+    <div>
+      <span class="nav__wordmark">RÀ 1RAY AINA</span>
+      <p class="footer__slogan">Un don simple, une vie sauvée.</p>
+    </div>
+    <nav aria-label="Pied de page"><h3>Explorer</h3>
+      <a href="#manifeste">Mission</a><a href="#besoins">Besoins</a><a href="#reseau">Réseau</a><a href="#science">Science</a></nav>
+    <div><h3>Compte</h3>
+      <a href="/connexion">Connexion</a><a href="/inscription">Inscription</a></div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="annee"></span> Rà 1ray Aina. ETU4110 & ETU4016.</span>
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script nonce="{{ csp_nonce }}" src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script nonce="{{ csp_nonce }}" src="/assets/js/accueil.js" defer></script>
+{% endblock %}
