@@ -78,8 +78,10 @@ $router->group('', function (Router $router) use ($config) {
         
         $router->get('/connexion', [InscriptionController::class, 'connexion']);
         $router->post('/connexion', [InscriptionController::class, 'authentifier']);
+        $router->post('/deconnexion', [InscriptionController::class, 'deconnexion']);
 
 
-        
     }
-}, [SecurityHeadersMiddleware::class]);
+}, [
+    SecurityHeadersMiddleware::class,
+]);

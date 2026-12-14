@@ -20,11 +20,6 @@ class HomeController
 
     public function index(): void
     {
-        
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
        
         $this->app->render('accueil', [
             // connectée : tableau id/email/role ; visiteur : null

@@ -85,10 +85,13 @@ $twig->addGlobal('base_url', $config->baseUrl());
 
 // Map Flight render → Twig (single documented view path)
 $app->map('render', function (string $template, array $data = []) use ($app, $twig) {
-    // Allow "welcome" or "welcome.twig"
     if (substr($template, -5) !== '.twig') {
         $template .= '.twig';
     }
+
+    // Disponible dans toutes les vues, notamment layout.twig
+    $data['utilisateur'] = $_SESSION['utilisateur'] ?? null;
+
     $app->response()->write($twig->render($template, $data));
 });
 

@@ -1,58 +1,76 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Banque de sang{% endblock %} · Rà 1ray Aina</title>
-  <meta name="description" content="Rà 1ray Aina : gérez les donneurs, les dons et les demandes de sang des hôpitaux.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/app.css">
-  {% block head %}{% endblock %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Banque de sang{% endblock %} · Rà 1ray Aina</title>
+    <meta name="description" content="Rà 1ray Aina : gérez les donneurs, les dons et les demandes de sang des hôpitaux.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+
+    {% block head %}{% endblock %}
 </head>
+
 <body class="{% block bodyclass %}app{% endblock %}">
 <a class="skip" href="#main">Aller au contenu</a>
 
 {% block nav %}
 <header class="nav {% block navclass %}nav--solid{% endblock %}" id="nav">
-  <a class="nav__logo" href="/" aria-label="Rà 1ray Aina — accueil">
-    <img src="/assets/img/logo.png" alt="Rà 1ray Aina" height="34" data-logo>
-    <span class="nav__wordmark" hidden>RÀ 1RAY AINA</span>
-  </a>
-  <nav class="nav__links" id="navLinks" aria-label="Principal">
-    <a href="/listeDonneurs" data-chemin="/listeDonneurs,/donneurs">Donneurs</a>
-    <a href="/dons" data-chemin="/dons">Dons</a>
-    <a href="/demandes" data-chemin="/demandes">Demandes</a>
-    <a href="/hopitaux" data-chemin="/hopitaux">Hôpitaux</a>
-  </nav>
-  <div class="nav__compte">
-    {% if utilisateur is defined and utilisateur %}
-      <a class="btn btn--sm btn--ghost" href="/deconnexion">Déconnexion</a>
-    {% else %}
-      <a class="btn btn--sm btn--ghost" href="/connexion">Connexion</a>
-      <a class="btn btn--sm" href="/inscription">Inscription</a>
-    {% endif %}
-  </div>
-  <button class="nav__burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+
+    <a class="nav__logo" href="/" aria-label="Rà 1ray Aina — accueil">
+        <img src="/assets/img/logo.png" alt="Rà 1ray Aina" height="34" data-logo>
+        <span class="nav__wordmark" hidden>RÀ 1RAY AINA</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="/listeDonneurs" data-chemin="/listeDonneurs,/donneurs">Donneurs</a>
+        <a href="/dons" data-chemin="/dons">Dons</a>
+        <a href="/demandes" data-chemin="/demandes">Demandes</a>
+        <a href="/hopitaux" data-chemin="/hopitaux">Hôpitaux</a>
+    </nav>
+
+    <div class="nav__compte">
+        {% if utilisateur %}
+            <form method="POST" action="/deconnexion">
+                <button class="btn btn--sm btn--ghost" type="submit">
+                    Déconnexion
+                </button>
+            </form>
+        {% else %}
+            <a class="btn btn--sm btn--ghost" href="/connexion">Connexion</a>
+            <a class="btn btn--sm" href="/inscription">Inscription</a>
+        {% endif %}
+    </div>
+
+    <button class="nav__burger" id="burger" type="button"
+        aria-label="Ouvrir le menu" aria-expanded="false"
+        aria-controls="navLinks">
+        <span></span><span></span>
+    </button>
+
 </header>
 {% endblock %}
 
 <main id="main">
-  {% block body %}{% endblock %}
+    {% block body %}{% endblock %}
 </main>
 
 {% block footer %}
 <footer class="footer dark">
-  <div class="footer__bottom">
-    <span>© <span id="annee"></span> Rà 1ray Aina. Un don simple, une vie sauvée.</span>
-    <span><a href="/">Accueil</a></span>
-  </div>
+    <div class="footer__bottom">
+        <span>© <span id="annee"></span> Rà 1ray Aina. Un don simple, une vie sauvée.</span>
+        <span><a href="/">Accueil</a></span>
+    </div>
 </footer>
 {% endblock %}
 
 <script nonce="{{ csp_nonce }}" src="/assets/js/app.js" defer></script>
 {% block scripts %}{% endblock %}
+
 </body>
 </html>

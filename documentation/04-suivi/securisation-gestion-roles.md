@@ -9,7 +9,7 @@ Mettre en place 4 types d'accès :
 
 ## Feuille de route
 
-- [ ] **1. Clarifier les rôles et permissions**
+- [X] **1. Clarifier les rôles et permissions**
   - Valider les droits de chaque rôle.
   - Vérifier les rôles dans la base de données.
   - Commit : `docs: définir les permissions par rôle`

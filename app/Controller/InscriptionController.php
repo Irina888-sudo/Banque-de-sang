@@ -102,17 +102,23 @@ class InscriptionController
         return;
     }
 
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    session_regenerate_id(true);                         
-    $_SESSION['utilisateur'] = [
-        'id'    => (int) $utilisateur['id'],
+    $this->session->regenerate(true);
+
+    $this->session->set('utilisateur', [
+        'id' => (int) $utilisateur['id'],
         'email' => $utilisateur['email'],
-        'role'  => $utilisateur['role'],                 
-    ];
+        'role' => $utilisateur['role'],
+    ]);
 
     
+    $this->app->redirect('/');
+}
+
+public function deconnexion(): void
+{
+    $this->session->clear();
+    $this->session->destroy($this->session->id());
+
     $this->app->redirect('/');
 }
 
