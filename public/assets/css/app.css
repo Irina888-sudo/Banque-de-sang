@@ -103,23 +103,90 @@ body>main{flex:1}
 .reseau__item span{color:var(--muted-d);font-size:.9rem}
 .final__actions{position:relative;display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 
-/* ---------- 404 ---------- */
-.p404{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8rem var(--pad) 4rem}
-.p404__num{font-size:clamp(7rem,28vw,24rem);line-height:.8;font-weight:100;letter-spacing:-.06em;color:var(--red);animation:entree 1.2s var(--ease) both}
-.p404 p{max-width:34rem;color:var(--muted-d);margin:1rem 0}
 
-@media (prefers-reduced-motion:reduce){.page,.tbl tbody tr,.ligne,.auth__art path,.auth__mot span,.auth__form,.p404__num{animation:none!important;stroke-dashoffset:0}}
+/* ========================================
+   PAGE 404
+======================================== */
 
-/* lettres animées du hero (classe au lieu d'un style en ligne : compatible CSP) */
-.ch{display:inline-block}
-.final__title .split{display:inline-block}
-.manifesto__text .w{display:inline}
-
-@media (max-width:760px){
-  .nav .nav__compte .btn{display:inline-flex}
-  .nav__compte{margin-left:auto}
-  .nav__burger{margin-left:0}
+.p404 {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 5rem 8%;
 }
+
+.p404::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, .85) 0%,
+            rgba(0, 0, 0, .45) 55%,
+            rgba(0, 0, 0, .15) 100%
+        ),
+        url("/assets/img/404.png") center / cover no-repeat;
+    filter: brightness(.45) contrast(1.1);
+}
+
+.p404::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.p404__content {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+
+.p404__num {
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 17vw, 13rem);
+    line-height: .85;
+    color: var(--red);
+    opacity: .85;
+    margin: 1.5rem 0;
+}
+
+.p404__content > p:not(.eyebrow):not(.p404__num) {
+    max-width: 470px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 1.5rem;
+}
+
+.p404 .final__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 700px) {
+    .p404 {
+        min-height: 75vh;
+        padding: 4rem 1.5rem;
+    }
+
+    .p404::before {
+        inset: 0;
+        background-position: 65% center;
+        opacity: .55;
+    }
+}
+
 
 /* ---------- Listes en cartes ---------- */
 .cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;list-style:none;margin:0;padding:0}
@@ -157,3 +224,72 @@ body>main{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.carte{animation:none!important;transition:none}.carte__actions{opacity:1!important;transform:none!important}}
 .carte__groupe small{font-family:var(--sans);font-style:normal;font-size:.9rem;letter-spacing:.1em;color:var(--muted-d)}
+
+.error403 {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 4rem 8%;
+}
+
+.error403__content {
+    max-width: 520px;
+}
+
+.error403__content p {
+    margin: 2rem 0;
+    color: var(--muted);
+}
+
+.error403__image {
+    position: absolute;
+    inset: 0 0 0 35%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.error403__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(.65) contrast(1.1);
+}
+
+@media (max-width: 700px) {
+    .error403 {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .error403__image img {
+        max-width: 320px;
+    }
+}
+
+.error403 {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.error403__image {
+    position: absolute;
+    inset: 0 0 0 35%;
+    z-index: -1;
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 35%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black 35%
+    );
+}

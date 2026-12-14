@@ -1,20 +1,20 @@
-
 {% extends "layout.twig" %}
 
 {% block title %}Accès interdit{% endblock %}
 
 {% block body %}
-<section class="dark" style="min-height: 75vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;">
-    <p class="eyebrow">Erreur 403 · Permission refusée</p>
+<section class="error403">
+    <div class="error403__content">
+        <p class="eyebrow">Erreur 403 · Permission refusée</p>
+        <h1 class="h-xl">Accès<br><em>interdit.</em></h1>
 
-    <h1 class="h-xl">Accès<br><em>interdit.</em></h1>
+        <p>Vous n'avez pas les permissions nécessaires pour accéder à cette ressource.</p>
 
-    <p style="max-width: 520px; margin-top: 2rem; color: var(--muted-d);">
-        Vous n'avez pas les permissions nécessaires pour accéder à cette ressource.
-    </p>
+        <a href="/" class="btn">Retour à l'accueil</a>
+    </div>
 
-    <a href="/" class="btn" style="margin-top: 2.5rem;">
-        Retour à l'accueil
-    </a>
+    <div class="error403__image">
+        <img src="/assets/img/403.gif" alt="Accès interdit">
+    </div>
 </section>
 {% endblock %}
