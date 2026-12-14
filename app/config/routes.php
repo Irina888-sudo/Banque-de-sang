@@ -20,6 +20,9 @@ use App\Controller\DonController;
 use App\Controller\DemandeController;
 use App\Controller\HopitalController;
 
+use App\Middleware\AuthMiddleware;
+use App\Middleware\RoleMiddleware;
+
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
 

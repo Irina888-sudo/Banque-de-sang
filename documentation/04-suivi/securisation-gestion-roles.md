@@ -14,7 +14,7 @@ Mettre en place 4 types d'accès :
   - Vérifier les rôles dans la base de données.
   - Commit : `docs: définir les permissions par rôle`
 
-- [ ] **2. Sécuriser les sessions**
+- [x] **2. Sécuriser les sessions**
   - Vérifier la connexion et la déconnexion.
   - Stocker correctement l'identité et le rôle.
   - Commit : `feat: sécuriser la gestion des sessions`
