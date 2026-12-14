@@ -111,6 +111,7 @@ if (PHP_SAPI === 'cli') {
     $sessionOptions['start_session'] = false;
 }
 $session = new Session($sessionOptions);
+$app->set('session', $session);
 
 // ---------------------------------------------------------------------------
 // Dice + Engine substitutions (required — see Flight DI docs)

@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace App\Middleware;
 
+use flight\Session;
 use flight\Engine;
 
 class RoleMiddleware
 {
     public function __construct(
+        private Session $session,
         private Engine $app,
         private array $roles
     ) {}
 
     public function before(array $params): void
     {
-        $utilisateur = $this->app->session()->get('utilisateur');
+        $utilisateur = $this->session->get('utilisateur');
 
         if (
             !$utilisateur ||

@@ -7,15 +7,20 @@ use flight\database\SimplePdo;
 use flight\Engine;
 use App\Model\Authentification;  
 
+use flight\Session;
+
 class InscriptionController
 {
     private $app;
     private $db;
+    private Session $session;
 
-    public function __construct(Engine $app, SimplePdo $db)
+    public function __construct(Engine $app, Session $session, SimplePdo $db)
     {
         $this->app = $app;
+        $this->session = $session;
         $this->db = $db;
+
     }
 
     public function inscription(): void
