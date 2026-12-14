@@ -104,6 +104,7 @@ body>main{flex:1}
 .final__actions{position:relative;display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 
 
+
 /* ========================================
    PAGE 404
 ======================================== */
@@ -131,8 +132,8 @@ body>main{flex:1}
             rgba(0, 0, 0, .45) 55%,
             rgba(0, 0, 0, .15) 100%
         ),
-        url("/assets/img/404.png") center / cover no-repeat;
-    filter: brightness(.45) contrast(1.1);
+        url("/assets/img/404.gif") center / cover no-repeat;
+    filter: brightness(.65) contrast(1.1);
 }
 
 .p404::after {
@@ -181,11 +182,10 @@ body>main{flex:1}
     }
 
     .p404::before {
-        inset: 0;
         background-position: 65% center;
-        opacity: .55;
     }
 }
+
 
 
 /* ---------- Listes en cartes ---------- */
