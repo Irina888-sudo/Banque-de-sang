@@ -3,7 +3,6 @@
 {% block bodyclass %}app pg-auth{% endblock %}
 {% block navclass %}{% endblock %}
 {% block footer %}{% endblock %}
-
 {% block body %}
 <div class="auth">
   <aside class="auth__art" aria-hidden="true">
@@ -13,21 +12,18 @@
   <div class="auth__form">
     <p class="eyebrow">Espace membre</p>
     <h1>Bon retour,<br><em>donneur.</em></h1>
-
-    <form class="form" method="post" action="/connexion" novalidate>
-      {% if erreurs.connexion is defined %}
-        <p class="alerte" role="alert">{{ erreurs.connexion }}</p>
-      {% endif %}
-
+    <form class="form" method="post" action="/connexion">
+      {% if erreurs.connexion is defined %}<p class="alerte" role="alert">{{ erreurs.connexion }}</p>{% endif %}
       <label class="field field--line"><span>Email</span>
-        <input type="email" name="email" value="{{ ancien.email ?? '' }}" autocomplete="email" required>
+        <input type="email" name="email" value="{{ ancien.email ?? '' }}" autocomplete="email" maxlength="254" required
+          {% if erreurs.email is defined %}aria-invalid="true" aria-describedby="err-email"{% endif %}>
       </label>
-
-      {# jamais de value= sur un mot de passe #}
+      {% if erreurs.email is defined %}<p class="err" id="err-email" role="alert">{{ erreurs.email }}</p>{% endif %}
       <label class="field field--line"><span>Mot de passe</span>
-        <input type="password" name="mot_de_passe" autocomplete="current-password" required>
+        <input type="password" name="mot_de_passe" autocomplete="current-password" required
+          {% if erreurs.mot_de_passe is defined %}aria-invalid="true" aria-describedby="err-password"{% endif %}>
       </label>
-
+      {% if erreurs.mot_de_passe is defined %}<p class="err" id="err-password" role="alert">{{ erreurs.mot_de_passe }}</p>{% endif %}
       <div class="form__actions">
         <button class="btn" type="submit">Se connecter</button>
         <a class="auth__alt lien" href="/inscription">Pas de compte ?</a>
