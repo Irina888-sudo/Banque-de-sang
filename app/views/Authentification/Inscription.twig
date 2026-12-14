@@ -3,7 +3,6 @@
 {% block bodyclass %}app pg-auth{% endblock %}
 {% block navclass %}{% endblock %}
 {% block footer %}{% endblock %}
-
 {% block body %}
 <div class="auth">
   <aside class="auth__art" aria-hidden="true">
@@ -13,23 +12,22 @@
   <div class="auth__form">
     <p class="eyebrow">Rejoindre le réseau</p>
     <h1>Donnez une fois.<br><em>Vivez deux fois.</em></h1>
-
-    <form class="form" method="post" action="/inscription" novalidate>
+    <form class="form" method="post" action="/inscription">
       <label class="field field--line"><span>Email</span>
-        <input type="email" name="email" value="{{ ancien.email ?? '' }}" autocomplete="email" required>
+        <input type="email" name="email" value="{{ ancien.email ?? '' }}" autocomplete="email" maxlength="254" required
+          {% if erreurs.email is defined %}aria-invalid="true" aria-describedby="err-email"{% endif %}>
       </label>
-      {% if erreurs.email is defined %}<p class="err" role="alert">{{ erreurs.email }}</p>{% endif %}
-
+      {% if erreurs.email is defined %}<p class="err" id="err-email" role="alert">{{ erreurs.email }}</p>{% endif %}
       <label class="field field--line"><span>Mot de passe</span>
-        <input type="password" name="mot_de_passe" autocomplete="new-password" required>
+        <input type="password" name="mot_de_passe" autocomplete="new-password" minlength="8" maxlength="72" required
+          {% if erreurs.mot_de_passe is defined %}aria-invalid="true" aria-describedby="err-password"{% endif %}>
       </label>
-      {% if erreurs.mot_de_passe is defined %}<p class="err" role="alert">{{ erreurs.mot_de_passe }}</p>{% endif %}
-
+      {% if erreurs.mot_de_passe is defined %}<p class="err" id="err-password" role="alert">{{ erreurs.mot_de_passe }}</p>{% endif %}
       <label class="field field--line"><span>Confirmer le mot de passe</span>
-        <input type="password" name="confirmation" autocomplete="new-password" required>
+        <input type="password" name="confirmation" autocomplete="new-password" required
+          {% if erreurs.confirmation is defined %}aria-invalid="true" aria-describedby="err-confirmation"{% endif %}>
       </label>
-      {% if erreurs.confirmation is defined %}<p class="err" role="alert">{{ erreurs.confirmation }}</p>{% endif %}
-
+      {% if erreurs.confirmation is defined %}<p class="err" id="err-confirmation" role="alert">{{ erreurs.confirmation }}</p>{% endif %}
       <div class="form__actions">
         <button class="btn" type="submit">S'inscrire</button>
         <a class="auth__alt lien" href="/connexion">Déjà un compte ?</a>
