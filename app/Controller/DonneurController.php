@@ -233,7 +233,7 @@ public function ListeDonneur(): void
 
 private function dateValide(string $date): bool
 {
-    if (!preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})$/', $date, $m)) return false;
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m)) return false;
     return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
 }
 
