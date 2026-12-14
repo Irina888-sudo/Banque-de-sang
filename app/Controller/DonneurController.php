@@ -88,14 +88,33 @@ public function ListeDonneur(): void
     $model = new ListeDonneur($this->db);
     $groupes = $model->getGroupes();
 
-    // (2) valider
+    // Le premier don est facultatif, mais ses deux champs doivent être remplis ensemble.
+    $dateDon = trim((string) ($data->date_don ?? ''));
+    $quantiteDon = trim((string) ($data->quantite_ml ?? ''));
+    $statutDon = trim((string) ($data->statut ?? 'en_attente'));
+
+    // (2) valider les champs du donneur et du don facultatif
     $erreurs = $this->valider($donneur, $groupes);
+    if (($dateDon === '') !== ($quantiteDon === '')) {
+        $erreurs['date_don'] = 'Pour ajouter le premier don, indiquez la date et la quantité.';
+    }
+    if ($dateDon !== '' && !$this->dateValide($dateDon)) {
+        $erreurs['date_don'] = 'Saisissez une date de don valide.';
+    } elseif ($dateDon !== '' && $dateDon > date('Y-m-d')) {
+        $erreurs['date_don'] = 'La date du don ne peut pas être dans le futur.';
+    }
+    if ($quantiteDon !== '' && (!ctype_digit($quantiteDon) || (int) $quantiteDon < 1)) {
+        $erreurs['quantite_ml'] = 'La quantité doit être un entier supérieur à zéro.';
+    }
+    if (!in_array($statutDon, ['en_attente', 'valide', 'rejete'], true)) {
+        $erreurs['statut'] = 'Choisissez un statut valide.';
+    }
 
     // (3) erreurs : on renvoie le formulaire. PAS de 'donneur' : sinon "edition" se déclenche.
     if ($erreurs !== []) {
         $this->app->render('donneurs/Formulaire', [
             'erreurs' => $erreurs,
-            'ancien'  => $donneur,
+            'ancien'  => $donneur + ['date_don' => $dateDon, 'quantite_ml' => $quantiteDon, 'statut' => $statutDon],
             'groupes' => $groupes,
         ]);
         return;
@@ -103,11 +122,11 @@ public function ListeDonneur(): void
 
     // don optionnel : seulement si date ET quantité remplies
     $don = null;
-    if (trim((string) $data->date_don) !== '' && (int) $data->quantite_ml > 0) {
+    if ($dateDon !== '' && $quantiteDon !== '') {
         $don = [
-            'date_don' => trim((string) $data->date_don),
-            'quantite_ml' => (int) $data->quantite_ml,
-            'statut' => trim((string) $data->statut) ?: 'en_attente',
+            'date_don' => $dateDon,
+            'quantite_ml' => (int) $quantiteDon,
+            'statut' => $statutDon,
         ];
     }
 
@@ -211,6 +230,12 @@ public function ListeDonneur(): void
     $this->app->redirect('/listeDonneurs');
 }
 
+
+private function dateValide(string $date): bool
+{
+    if (!preg_match('/^(\\d{4})-(\\d{2})-(\\d{2})$/', $date, $m)) return false;
+    return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
+}
 
 private function valider(array $d, array $groupes): array
 {
