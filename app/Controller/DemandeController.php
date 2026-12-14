@@ -153,6 +153,7 @@ class DemandeController
             $this->app->render('demandes/edit', [
                 'demande' => $demande, 'lignes' => $model->getLignes((int) $id),
                 'groupes' => $model->getGroupes(), 'erreurs' => $errors,
+                'ancien' => ['lignes' => $existing, 'nouvelles_lignes' => $newRows],
             ]);
             return;
         }
