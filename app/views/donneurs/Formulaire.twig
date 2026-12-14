@@ -19,30 +19,34 @@
     <div class="form__grille">
       <div>
         <label class="field field--line"><span>Nom</span>
-          <input type="text" name="nom" value="{{ v.nom ?? '' }}"></label>
-        {% if erreurs.nom is defined %}<p class="err" role="alert">{{ erreurs.nom }}</p>{% endif %}
+          <input type="text" name="nom" value="{{ v.nom ?? '' }}"
+                 {% if erreurs.nom is defined %}aria-invalid="true" aria-describedby="err-nom"{% endif %}></label>
+        {% if erreurs.nom is defined %}<p class="err" id="err-nom" role="alert"><span aria-hidden="true">⚠</span> {{ erreurs.nom }}</p>{% endif %}
       </div>
       <div>
         <label class="field field--line"><span>Prénom</span>
-          <input type="text" name="prenom" value="{{ v.prenom ?? '' }}"></label>
-        {% if erreurs.prenom is defined %}<p class="err" role="alert">{{ erreurs.prenom }}</p>{% endif %}
+          <input type="text" name="prenom" value="{{ v.prenom ?? '' }}"
+                 {% if erreurs.prenom is defined %}aria-invalid="true" aria-describedby="err-prenom"{% endif %}></label>
+        {% if erreurs.prenom is defined %}<p class="err" id="err-prenom" role="alert"><span aria-hidden="true">⚠</span> {{ erreurs.prenom }}</p>{% endif %}
       </div>
     </div>
 
     <div class="form__grille">
       <div>
         <label class="field field--line"><span>Date de naissance</span>
-          <input type="date" name="date_naissance" value="{{ v.date_naissance ?? '' }}"></label>
-        {% if erreurs.date_naissance is defined %}<p class="err" role="alert">{{ erreurs.date_naissance }}</p>{% endif %}
+          <input type="date" name="date_naissance" value="{{ v.date_naissance ?? '' }}"
+                 {% if erreurs.date_naissance is defined %}aria-invalid="true" aria-describedby="err-date_naissance"{% endif %}></label>
+        {% if erreurs.date_naissance is defined %}<p class="err" id="err-date_naissance" role="alert"><span aria-hidden="true">⚠</span> {{ erreurs.date_naissance }}</p>{% endif %}
       </div>
       <div>
         <label class="field field--line"><span>Groupe sanguin</span>
-          <select name="groupe_sanguin_id">
+          <select name="groupe_sanguin_id"
+                  {% if erreurs.groupe_sanguin_id is defined %}aria-invalid="true" aria-describedby="err-groupe_sanguin_id"{% endif %}>
             {% for g in groupes %}
             <option value="{{ g.id }}" {% if v.groupe_sanguin_id is defined and g.id == v.groupe_sanguin_id %}selected{% endif %}>{{ g.libelle }}</option>
             {% endfor %}
           </select></label>
-        {% if erreurs.groupe_sanguin_id is defined %}<p class="err" role="alert">{{ erreurs.groupe_sanguin_id }}</p>{% endif %}
+        {% if erreurs.groupe_sanguin_id is defined %}<p class="err" id="err-groupe_sanguin_id" role="alert"><span aria-hidden="true">⚠</span> {{ erreurs.groupe_sanguin_id }}</p>{% endif %}
       </div>
     </div>
 
