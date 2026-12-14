@@ -142,11 +142,11 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [X ] | 9/12/25 | ETU4016|
-| Connexion avec mot de passe haché | [ X] | 9/12/25 | ETU4016 |
-| Déconnexion | [X] | 9/12/25 | ETU4016 |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Inscription | [X ] | 9/12/26 | ETU4016|
+| Connexion avec mot de passe haché | [ X] | 9/12/26 | ETU4016 |
+| Déconnexion | [X] | 9/12/26 | ETU4016 |
+| Protection des pages selon le rôle | [] | 14/12/25 | ETU4110 |
+| Contrôle des droits sur chaque route | [ ] | 14/12/25 | ETU4110 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
