@@ -1,3 +1,4 @@
+
 <?php
 
 /**
@@ -23,8 +24,22 @@ use App\Middleware\RoleMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
+// Session Flight
 $session = $app->get('session');
 
+// --------------------------------------------------
+// PAGE 404 PERSONNALISÉE
+// --------------------------------------------------
+$app->map('notFound', function () use ($app) {
+    $app->response()->clearBody();
+    $app->response()->status(404);
+    $app->render('404.twig');
+    $app->stop(404);
+});
+
+// --------------------------------------------------
+// ROUTES
+// --------------------------------------------------
 $router->group('', function (Router $router) use ($config, $app, $session) {
 
     // ROUTES PUBLIQUES
@@ -38,7 +53,7 @@ $router->group('', function (Router $router) use ($config, $app, $session) {
 
     if (DatabaseFactory::isEnabled($config)) {
 
-        // Démonstration
+        // POSTS / DÉMONSTRATION
         $router->get('/posts', [PostController::class, 'index']);
         $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
 
@@ -47,14 +62,18 @@ $router->group('', function (Router $router) use ($config, $app, $session) {
             $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
         });
 
-        // ROUTES RÉSERVÉES AUX UTILISATEURS CONNECTÉS
+        // ROUTE DE DÉMONSTRATION DE TON AMIE
+        // Correction de l'espace final dans l'URL.
+        $router->get('/nimportequoi', [HomeController::class, 'notfound']);
+
+        // ROUTES UTILISATEURS CONNECTÉS
         $router->group('', function (Router $router) {
 
-            // Création d'une demande de sang
+            // DEMANDES
             $router->get('/demandes/create', [DemandeController::class, 'create']);
             $router->post('/demandes/store', [DemandeController::class, 'store']);
 
-            // Déconnexion
+            // DÉCONNEXION
             $router->post('/deconnexion', [InscriptionController::class, 'deconnexion']);
 
         }, [
@@ -96,6 +115,7 @@ $router->group('', function (Router $router) use ($config, $app, $session) {
             $router->get('/hopitaux', [HopitalController::class, 'index']);
             $router->get('/hopitaux/create', [HopitalController::class, 'create']);
             $router->post('/hopitaux/store', [HopitalController::class, 'store']);
+
             $router->get('/hopitaux/@id:[0-9]+/edit', [HopitalController::class, 'edit']);
             $router->post('/hopitaux/@id:[0-9]+/update', [HopitalController::class, 'update']);
             $router->post('/hopitaux/@id:[0-9]+/delete', [HopitalController::class, 'delete']);
