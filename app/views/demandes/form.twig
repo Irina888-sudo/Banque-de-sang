@@ -3,6 +3,16 @@
 {% block body %}
 <h1>Nouvelle demande de sang</h1>
 
+{% if erreurs is defined and erreurs is not empty %}
+    <div class="alert alert-danger" role="alert">
+        <ul>
+            {% for erreur in erreurs %}
+                <li>{{ erreur }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
 <form method="POST" action="/demandes/store">
 
     <label>Hôpital</label>
