@@ -1,50 +1,41 @@
 {% extends 'layout.twig' %}
 {% block title %}Nouvelle demande{% endblock %}
-
 {% block body %}
 <div class="page page--etroit">
-  <header class="page__head">
-    <div>
-      <p class="eyebrow">Demandes de sang</p>
-      <h1>Nouvelle <em>demande</em></h1>
-    </div>
-  </header>
-
+  <header class="page__head"><div><p class="eyebrow">Demandes de sang</p><h1>Nouvelle <em>demande</em></h1></div></header>
   <form class="form" method="POST" action="/demandes/store">
-    <div class="form__grille">
-      <label class="field field--line"><span>Hôpital</span>
-        <select name="hopital_id" required>
-          {% for hopital in hopitaux %}
-          <option value="{{ hopital.id }}">{{ hopital.nom }}</option>
-          {% endfor %}
-        </select></label>
-
-      <label class="field field--line"><span>Date de la demande</span>
-        <input type="date" name="date_demande" required></label>
-    </div>
-
+    <div><label class="field field--line"><span>Hôpital</span>
+      <select name="hopital_id" required>
+        <option value="">Choisir un hôpital</option>
+        {% for hopital in hopitaux %}
+        <option value="{{ hopital.id }}" {% if ancien.hopital_id is defined and ancien.hopital_id == hopital.id %}selected{% endif %}>{{ hopital.nom }}</option>
+        {% endfor %}
+      </select></label>
+      {% if erreurs.hopital_id is defined %}<p class="err" role="alert">{{ erreurs.hopital_id }}</p>{% endif %}</div>
+    <div><label class="field field--line"><span>Date de la demande</span>
+      <input type="date" name="date_demande" value="{{ ancien.date_demande ?? '' }}" required></label>
+      {% if erreurs.date_demande is defined %}<p class="err" role="alert">{{ erreurs.date_demande }}</p>{% endif %}</div>
     <h2 class="form__titre">Lignes de <em>demande</em></h2>
-
     <div id="lignes" data-groupes='{{ groupes|json_encode|e("html_attr") }}'>
+      {% for ligne in ancien.lignes|default([{'groupe_sanguin_id':'','quantite_ml':''}]) %}
       <div class="ligne">
         <label class="field field--line"><span>Groupe sanguin</span>
-          <select name="lignes[0][groupe_sanguin_id]" required>
+          <select name="lignes[{{ loop.index0 }}][groupe_sanguin_id]" required>
+            <option value="">Choisir</option>
             {% for groupe in groupes %}
-            <option value="{{ groupe.id }}">{{ groupe.libelle }}</option>
+            <option value="{{ groupe.id }}" {% if ligne.groupe_sanguin_id == groupe.id %}selected{% endif %}>{{ groupe.libelle }}</option>
             {% endfor %}
           </select></label>
-
         <label class="field field--line"><span>Quantité (ml)</span>
-          <input type="number" name="lignes[0][quantite_ml]" min="1" required></label>
+          <input type="number" name="lignes[{{ loop.index0 }}][quantite_ml]" value="{{ ligne.quantite_ml }}" min="1" step="1" required></label>
       </div>
+      {% endfor %}
     </div>
-
-    <div class="form__actions">
-      <button class="btn btn--ghost" type="button" id="ajouter-ligne">+ Ajouter un groupe sanguin</button>
-      <button class="btn" type="submit">Enregistrer</button>
-    </div>
+    {% for message in erreurs %}
+    <p class="err" role="alert">{{ message }}</p>
+    {% endfor %}
+    <div class="form__actions"><button class="btn btn--ghost" type="button" id="ajouter-ligne">+ Ajouter un groupe sanguin</button><button class="btn" type="submit">Enregistrer</button></div>
   </form>
-
   <a class="retour" href="/demandes">Retour</a>
 </div>
 <script nonce="{{ csp_nonce }}" src="/assets/js/demande.js"></script>
