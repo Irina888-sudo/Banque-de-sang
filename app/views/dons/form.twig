@@ -1,43 +1,37 @@
 {% extends 'layout.twig' %}
+{% set v = ancien is defined ? ancien : (don ? don : {}) %}
 {% block title %}{{ don ? 'Modifier le don' : 'Nouveau don' }}{% endblock %}
-
 {% block body %}
 <div class="page page--etroit">
-  <header class="page__head">
-    <div>
-      <p class="eyebrow">Dons</p>
-      <h1>{{ don ? 'Modifier le' : 'Nouveau' }} <em>don</em></h1>
-    </div>
-  </header>
-
+  <header class="page__head"><div><p class="eyebrow">Dons</p><h1>{{ don ? 'Modifier le' : 'Nouveau' }} <em>don</em></h1></div></header>
   <form class="form" method="POST" action="{{ don ? '/dons/' ~ don.id ~ '/update' : '/dons/store' }}">
-    <label class="field field--line"><span>Donneur</span>
-      <select name="donneur_id" required>
-        {% for donneur in donneurs %}
-        <option value="{{ donneur.id }}" {% if don and don.donneur_id == donneur.id %}selected{% endif %}>
-          {{ donneur.prenom }} {{ donneur.nom }}
-        </option>
-        {% endfor %}
-      </select></label>
-
-    <div class="form__grille">
-      <label class="field field--line"><span>Date du don</span>
-        <input type="date" name="date_don" value="{{ don ? don.date_don : '' }}" required></label>
-      <label class="field field--line"><span>Quantité (ml)</span>
-        <input type="number" name="quantite_ml" value="{{ don ? don.quantite_ml : '' }}" min="1" required></label>
+    <div>
+      <label class="field field--line"><span>Donneur</span>
+        <select name="donneur_id" required {% if erreurs.donneur_id is defined %}aria-invalid="true"{% endif %}>
+          <option value="">Choisir un donneur</option>
+          {% for donneur in donneurs %}
+          <option value="{{ donneur.id }}" {% if v.donneur_id is defined and v.donneur_id == donneur.id %}selected{% endif %}>{{ donneur.prenom }} {{ donneur.nom }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if erreurs.donneur_id is defined %}<p class="err" role="alert">{{ erreurs.donneur_id }}</p>{% endif %}
     </div>
-
-    <label class="field field--line"><span>Statut</span>
+    <div class="form__grille">
+      <div><label class="field field--line"><span>Date du don</span>
+        <input type="date" name="date_don" value="{{ v.date_don ?? '' }}" required {% if erreurs.date_don is defined %}aria-invalid="true"{% endif %}></label>
+        {% if erreurs.date_don is defined %}<p class="err" role="alert">{{ erreurs.date_don }}</p>{% endif %}</div>
+      <div><label class="field field--line"><span>Quantité (ml)</span>
+        <input type="number" name="quantite_ml" value="{{ v.quantite_ml ?? '' }}" min="1" step="1" required {% if erreurs.quantite_ml is defined %}aria-invalid="true"{% endif %}></label>
+        {% if erreurs.quantite_ml is defined %}<p class="err" role="alert">{{ erreurs.quantite_ml }}</p>{% endif %}</div>
+    </div>
+    <div><label class="field field--line"><span>Statut</span>
       <select name="statut" required>
         {% for statut in ['en_attente', 'valide', 'rejete'] %}
-        <option value="{{ statut }}" {% if don and don.statut == statut %}selected{% endif %}>{{ statut|replace({'_': ' '})|capitalize }}</option>
+        <option value="{{ statut }}" {% if v.statut is defined and v.statut == statut %}selected{% elseif v.statut is not defined and don and don.statut == statut %}selected{% endif %}>{{ statut|replace({'_': ' '})|capitalize }}</option>
         {% endfor %}
       </select></label>
-
-    <div class="form__actions">
-      <button class="btn" type="submit">Enregistrer</button>
-      <a class="btn btn--ghost" href="/dons">Retour à la liste</a>
-    </div>
+      {% if erreurs.statut is defined %}<p class="err" role="alert">{{ erreurs.statut }}</p>{% endif %}</div>
+    <div class="form__actions"><button class="btn" type="submit">Enregistrer</button><a class="btn btn--ghost" href="/dons">Retour à la liste</a></div>
   </form>
 </div>
 {% endblock %}
