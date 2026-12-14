@@ -19,17 +19,17 @@ Mettre en place 4 types d'accès :
   - Stocker correctement l'identité et le rôle.
   - Commit : `feat: sécuriser la gestion des sessions`
 
-- [ ] **3. Créer les middlewares**
+- [x] **3. Créer les middlewares**
   - `AuthMiddleware` : vérifier la connexion.
   - `RoleMiddleware` : vérifier les rôles autorisés.
   - Commit : `feat: ajouter les middlewares d'autorisation`
 
-- [ ] **4. Protéger les routes**
+- [x] **4. Protéger les routes**
   - Séparer routes publiques et privées.
   - Appliquer les middlewares selon les rôles.
   - Commit : `feat: protéger les routes selon les rôles`
 
-- [ ] **5. Protéger les données**
+- [Plus tard] **5. Protéger les données**
   - Vérifier les droits sur chaque ressource.
   - Empêcher l'accès aux données d'un autre utilisateur.
   - Commit : `feat: contrôler les permissions sur les données`

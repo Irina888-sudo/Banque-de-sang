@@ -15,7 +15,7 @@ class RoleMiddleware
         private array $roles
     ) {}
 
-    public function before(array $params): void
+    public function before(array $params): bool
     {
         $utilisateur = $this->session->get('utilisateur');
 
@@ -23,7 +23,11 @@ class RoleMiddleware
             !$utilisateur ||
             !in_array($utilisateur['role'], $this->roles, true)
         ) {
-            $this->app->halt(403, 'Accès interdit.');
+            $this->app->render('403.twig');
+            $this->app->stop(403);
+            exit;
         }
+
+        return true;
     }
 }
