@@ -10,6 +10,16 @@
     </div>
   </header>
 
+  {% if erreurs is defined and erreurs is not empty %}
+    <div class="alert alert-danger">
+        <ul>
+            {% for erreur in erreurs %}
+                <li>{{ erreur }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
   <form class="form" method="POST" action="{{ don ? '/dons/' ~ don.id ~ '/update' : '/dons/store' }}">
     <label class="field field--line"><span>Donneur</span>
       <select name="donneur_id" required>

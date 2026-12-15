@@ -67,6 +67,62 @@ class DonController
         ]);
     }
 
+
+private function validerDon($data, Don $donModel): array
+{
+    $erreurs = [];
+
+    // Vérifier le donneur
+    $donneurId = (int) ($data->donneur_id ?? 0);
+    $donneurs = $donModel->getDonneurs();
+
+    $donneurExiste = false;
+
+    foreach ($donneurs as $donneur) {
+        if ((int) $donneur['id'] === $donneurId) {
+            $donneurExiste = true;
+            break;
+        }
+    }
+
+    if (!$donneurExiste) {
+        $erreurs[] = "Veuillez sélectionner un donneur valide.";
+    }
+
+    // Vérifier la date
+    $date = trim($data->date_don ?? '');
+    $dateObjet = \DateTime::createFromFormat('!Y-m-d', $date);
+
+    if (
+        !$dateObjet ||
+        $dateObjet->format('Y-m-d') !== $date
+    ) {
+        $erreurs[] = "Veuillez saisir une date de don valide.";
+    }
+
+    // Vérifier la quantité
+    $quantite = $data->quantite_ml ?? '';
+
+    if (
+        $quantite === '' ||
+        !is_numeric($quantite) ||
+        (float) $quantite <= 350
+    ) {
+        $erreurs[] = "La quantité doit être supérieure à 350 ml.";
+    }
+
+    // Vérifier le statut
+    $statuts = ['en_attente', 'valide', 'rejete'];
+    $statut = $data->statut ?? '';
+
+    if (!in_array($statut, $statuts, true)) {
+        $erreurs[] = "Veuillez sélectionner un statut valide.";
+    }
+
+    return $erreurs;
+}
+
+
     // récupère les données du formulaire, crée le don en base puis redirige vers la liste
     public function store(): void
     {

@@ -72,20 +72,114 @@ class DemandeController
         ]);
     }
 
-    public function store(): void
-    {
-        $data = $this->app->request()->data;
 
-        $demandeModel = new Demande($this->db);
+private function validerDemande($data, Demande $demandeModel): array
+{
+    $erreurs = [];
 
-        $demandeModel->create(
-            (int) $data->hopital_id,
-            $data->date_demande,
-            $data->lignes
-        );
+    // 1. Vérifier l'hôpital
+    $hopitalId = (int) ($data->hopital_id ?? 0);
 
-        $this->app->redirect('/demandes/create');
+    $hopital = $this->db->runQuery(
+        "SELECT id FROM hopitaux
+         WHERE id = ? AND deleted_at IS NULL",
+        [$hopitalId]
+    )->fetch();
+
+    if (!$hopital) {
+        $erreurs[] = "Veuillez sélectionner un hôpital valide.";
     }
+
+    // 2. Vérifier la date
+    $date = trim($data->date_demande ?? '');
+    $dateObjet = \DateTime::createFromFormat('!Y-m-d', $date);
+
+    if (
+        !$dateObjet ||
+        $dateObjet->format('Y-m-d') !== $date
+    ) {
+        $erreurs[] = "Veuillez saisir une date de demande valide.";
+    }
+
+    // 3. Vérifier les lignes de demande
+    $lignes = $data->lignes ?? [];
+
+    if (!is_array($lignes) || empty($lignes)) {
+        $erreurs[] = "Veuillez ajouter au moins un groupe sanguin valide.";
+        return $erreurs;
+    }
+
+    // Récupérer les groupes sanguins existants
+    $groupes = $demandeModel->getGroupes();
+
+    $groupesIds = array_map(
+        fn($groupe) => (int) $groupe['id'],
+        $groupes
+    );
+
+    foreach ($lignes as $ligne) {
+
+        $groupeId = (int) ($ligne['groupe_sanguin_id'] ?? 0);
+
+        $quantite = $ligne['quantite_ml'] ?? '';
+
+        // Vérifier le groupe sanguin
+        if (!in_array($groupeId, $groupesIds, true)) {
+            $erreurs[] = "Veuillez ajouter au moins un groupe sanguin valide.";
+            break;
+        }
+
+        // Vérifier la quantité
+        if (
+            $quantite === '' ||
+            !is_numeric($quantite) ||
+            (float) $quantite <= 100
+        ) {
+            $erreurs[] = "La quantité demandée doit être supérieure à 100 ml.";
+            break;
+        }
+    }
+
+    return $erreurs;
+}
+
+
+    public function store(): void
+{
+    $data = $this->app->request()->data;
+
+    $demandeModel = new Demande($this->db);
+
+    // 1. Vérifier les données
+    $erreurs = $this->validerDemande($data, $demandeModel);
+
+    // 2. Si des erreurs existent, afficher le formulaire
+    if (!empty($erreurs)) {
+
+        $hopitaux = $this->db->runQuery(
+            "SELECT * FROM hopitaux WHERE deleted_at IS NULL"
+        )->fetchAll();
+
+        $groupes = $demandeModel->getGroupes();
+
+        $this->app->render('demandes/form', [
+            'hopitaux' => $hopitaux,
+            'groupes' => $groupes,
+            'erreurs' => $erreurs
+        ]);
+
+        return;
+    }
+
+    // 3. Si tout est valide, enregistrer
+    $demandeModel->create(
+        (int) $data->hopital_id,
+        $data->date_demande,
+        $data->lignes
+    );
+
+    $this->app->redirect('/demandes/create');
+}
 
     public function show(string $id): void
     {

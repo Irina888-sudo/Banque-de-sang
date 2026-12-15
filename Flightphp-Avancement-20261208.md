@@ -120,9 +120,24 @@ Test réalisé avec 1 000 demandes et 2 000 lignes de demande. Temps de chargeme
 - [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
-|---|---|---|
-| … | … | … |
-
+|Inscription	|Email obligatoire, format valide et unique,|Veuillez saisir une adresse email valide. » / « Cette adresse email est déjà utilisée.|
+|Inscription  | Mot de passe obligatoire, entre 8 et 72 caractères (octets). | Le mot de passe doit contenir au moins 8 caractères. |
+| Inscription | Confirmation identique au mot de passe. | Les mots de passe ne correspondent pas. |
+|Connexion	|Email et mot de passe obligatoires, identifiants corrects |	Email ou mot de passe incorrect.
+| Donneur	 | Nom obligatoire, 100 caractères maximum.	Le nom est obligatoire | Le nom est trop long (100 lettres maximum).
+| Donneur | 	Prénom obligatoire, 100 caractères maximum.	Le prénom est obligatoire. | Le prénom est trop long (100 lettres maximum).
+| Donneur | 	Date de naissance obligatoire, format AAAA-MM-JJ, date existante et non future | La date de naissance est obligatoire. / Format attendu : AAAA-MM-JJ. / Cette date n'existe pas. / La date ne peut pas être dans le futur.
+| Donneur |	Groupe sanguin obligatoire et existant dans la base de données.	| Choisis un groupe sanguin valide.
+|Don	| Donneur obligatoire et existant.|	Veuillez sélectionner un donneur valide.
+|Don |	Date du don obligatoire et valide.|	Veuillez saisir une date de don valide.
+|Don	| Quantité de sang obligatoire et supérieure à 350 ml.	| La quantité doit être supérieure à 350 ml.
+|Don | 	Statut obligatoire parmi : en_attente, valide ou rejete.| 	Veuillez sélectionner un statut valide.
+|Demande de sang |	Hôpital obligatoire et existant.|	Veuillez sélectionner un hôpital valide.
+| Demande de sang |	Date de demande obligatoire et valide. |	Veuillez saisir une date de demande valide.
+| Demande de sang	| Au moins une ligne de demande avec un groupe sanguin valide.|	Veuillez ajouter au moins un groupe sanguin valide.
+| Demande de sang	| Quantité demandée obligatoire et supérieure à 100 ml. |	La quantité demandée doit être supérieure à 100 ml.
+| Hôpital |	Nom de l'hôpital obligatoire.|	Veuillez saisir le nom de l'hôpital.
+| Hôpital |	Localisation obligatoire.|	Veuillez saisir la localisation de l'hôpital.
 ---
 
 ## Étape 5 : Suppression logique et suppression définitive
