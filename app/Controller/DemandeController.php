@@ -49,23 +49,50 @@ class DemandeController
 
     public function store(): void
     {
-        $data = $this->app->request()->data;
         $values = [
-            'hopital_id' => (int) ($data->hopital_id ?? 0),
-            'date_demande' => trim((string) ($data->date_demande ?? '')),
-            'lignes' => $this->normalizeRows($data->lignes ?? []),
+            'hopital_id' => 0,
+            'date_demande' => '',
+            'lignes' => [],
         ];
-        $errors = $this->validateDemand($values);
 
-        if ($errors !== []) {
-            $this->app->render('demandes/form', $this->formData() + [
-                'ancien' => $values, 'erreurs' => $errors,
-            ]);
+        try {
+            $data = $this->app->request()->data;
+
+            $values = [
+                'hopital_id' => (int) ($data->hopital_id ?? 0),
+                'date_demande' => trim((string) ($data->date_demande ?? '')),
+                'lignes' => $this->normalizeRows($data->lignes ?? []),
+            ];
+
+            $errors = $this->validateDemand($values);
+
+            if ($errors !== []) {
+                $this->app->render('demandes/form', $this->formData() + [
+                    'ancien' => $values,
+                    'erreurs' => $errors,
+                ]);
+                return;
+            }
+
+            (new Demande($this->db))->create(
+                $values['hopital_id'],
+                $values['date_demande'],
+                $values['lignes']
+            );
+
+            $this->app->redirect('/demandes');
             return;
-        }
 
-        (new Demande($this->db))->create($values['hopital_id'], $values['date_demande'], $values['lignes']);
-        $this->app->redirect('/demandes');
+        } catch (\\Throwable $e) {
+            error_log('Erreur lors de la création de la demande : ' . $e->getMessage());
+
+            $this->app->render('demandes/form', $this->formData() + [
+                'ancien' => $values,
+                'erreurs' => [
+                    'general' => 'Impossible d’enregistrer la demande. Vérifiez les données et réessayez.',
+                ],
+            ]);
+        }
     }
 
     public function show(string $id): void
@@ -164,11 +191,17 @@ class DemandeController
 
     private function normalizeRows($rows): array
     {
+        if (is_object($rows)) {
+            $rows = get_object_vars($rows);
+        }
         if (!is_array($rows)) {
             return [];
         }
         $normalized = [];
         foreach ($rows as $key => $row) {
+            if (is_object($row)) {
+                $row = get_object_vars($row);
+            }
             if (is_array($row)) {
                 $normalized[$key] = [
                     'groupe_sanguin_id' => (int) ($row['groupe_sanguin_id'] ?? 0),
@@ -182,8 +215,9 @@ class DemandeController
     private function validateDemand(array $v): array
     {
         $errors = [];
-        $hospitalIds = array_map('intval', array_column($this->formData()['hopitaux'], 'id'));
-        $groupIds = array_map('intval', array_column($this->formData()['groupes'], 'id'));
+        $formData = $this->formData();
+        $hospitalIds = array_map('intval', array_column($formData['hopitaux'], 'id'));
+        $groupIds = array_map('intval', array_column($formData['groupes'], 'id'));
 
         if (!in_array($v['hopital_id'], $hospitalIds, true)) {
             $errors['hopital_id'] = 'Choisissez un hôpital existant.';
@@ -199,8 +233,8 @@ class DemandeController
                 $errors['groupe_' . $i] = 'Choisissez un groupe sanguin existant.';
             }
             $quantity = filter_var($line['quantite_ml'], FILTER_VALIDATE_INT);
-            if ($quantity === false || $quantity < 1) {
-                $errors['quantite_' . $i] = 'La quantité doit être un entier supérieur à zéro.';
+            if ($quantity === false || $quantity <= 100) {
+                $errors['quantite_' . $i] = 'La quantité demandée doit être supérieure à 100 ml.';
             }
         }
         return $errors;
