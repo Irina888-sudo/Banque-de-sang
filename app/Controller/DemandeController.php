@@ -83,7 +83,7 @@ class DemandeController
             $this->app->redirect('/demandes');
             return;
 
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             error_log('Erreur lors de la création de la demande : ' . $e->getMessage());
 
             $this->app->render('demandes/form', $this->formData() + [
