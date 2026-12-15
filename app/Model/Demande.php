@@ -28,8 +28,8 @@ class Demande
             foreach ($lignes as $ligne) {
 
             // verification de la quantite de sang pas negatif
-                if ((int) $ligne['quantite_ml'] <= 0) {
-                    throw new \InvalidArgumentException("Quantité invalide.");
+                if ((int) $ligne['quantite_ml'] <= 100) {
+                    throw new \InvalidArgumentException("La quantité demandée doit être supérieure à 100 ml.");
                 }
 
                 $tarifUnitaire = $this->getTarifUnitaire((int) $ligne['groupe_sanguin_id']);
