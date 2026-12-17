@@ -293,3 +293,59 @@ body>main{flex:1}
         black 35%
     );
 }
+
+
+/* ---------- Hero : fond ECG GIF ---------- */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero__video {
+    z-index: 0;
+}
+
+/* GIF ECG en arrière-plan */
+.hero .hero__ecg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: .22;
+    filter: brightness(.1) contrast(1.15);
+    pointer-events: none;
+}
+
+/* Dégradé sombre au-dessus des fonds */
+.hero::after {
+    z-index: 2;
+}
+
+/* Contenu au premier plan */
+.hero > *:not(.hero__video):not(.hero__ecg) {
+    position: relative;
+    z-index: 3;
+}
+
+/* Titre adapté à l'écran */
+.hero__title {
+    font-size: clamp(3.8rem, 9vw, 8rem);
+    line-height: .85;
+}
+
+/* Adaptation mobile */
+@media (max-width: 760px) {
+    .hero__ecg {
+        object-position: center;
+        opacity: .18;
+    }
+
+    .hero__title {
+        font-size: clamp(3.2rem, 14vw, 5.5rem);
+    }
+}
